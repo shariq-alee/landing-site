@@ -1,0 +1,155 @@
+{
+  "name": "Glimmora",
+  "fullName": "Glimmora: Gem Block Puzzle",
+  "tagline": "Place gems. Light the sky.",
+  "promo": "Drag glowing gems onto the board, clear lines, chain combos and catch falling stars. Charge a Nova to blast your way out of any tight spot.",
+  "intro": "A calm but clever block puzzle under a living aurora sky.",
+  "description": [
+    "Drag gem pieces onto the 8×8 board. Fill any row or column and it bursts into light. Clear several lines at once, or keep clearing turn after turn, to build a combo and multiply your score.",
+    "Some gems carry a star. Clear five of them to charge a Nova — a blast you aim yourself that clears a 3×3 area. Save it for the moment the board fills up, or use it to set up a huge combo."
+  ],
+  "availability": {
+    "platforms": "iPhone and iPad",
+    "requires": "iOS 18.0 or later",
+    "price": "Free",
+    "ageRating": "4+",
+    "category": "Puzzle",
+    "appStoreUrl": null,
+    "status": "Coming soon to the App Store"
+  },
+  "features": [
+    {
+      "icon": "✦",
+      "title": "Simple to learn, deep to master",
+      "body": "No timers and no rush. Take the turn you want, whenever you want it."
+    },
+    {
+      "icon": "★",
+      "title": "Star gems and Nova blasts",
+      "body": "Collect five star gems to charge a Nova, then aim a 3×3 blast exactly where the board needs it."
+    },
+    {
+      "icon": "🔥",
+      "title": "Combos and Perfect Sky",
+      "body": "Clear on back-to-back turns to multiply your score, and empty the whole board for a 1,500 point Perfect Sky."
+    },
+    {
+      "icon": "↻",
+      "title": "Second Wind",
+      "body": "Once per game, get three pieces guaranteed to fit plus a Nova charge — a way back from a board that looked finished."
+    },
+    {
+      "icon": "✈",
+      "title": "Plays offline",
+      "body": "No account and no connection needed. The game saves automatically, so you can stop mid-turn and resume any time."
+    },
+    {
+      "icon": "🔒",
+      "title": "No tracking, ever",
+      "body": "No ads, no analytics, no in-app purchases. Your scores never leave your device."
+    }
+  ],
+  "scoring": [
+    { "event": "Place a piece", "points": "1 per gem" },
+    { "event": "Clear lines", "points": "10 × gems cleared × lines cleared" },
+    { "event": "Combo on consecutive turns", "points": "×1.5 at combo 2, ×2 at combo 3, …" },
+    { "event": "Star gem cleared", "points": "+50 and +1 on the Nova meter" },
+    { "event": "Nova blast", "points": "15 per gem destroyed" },
+    { "event": "Perfect Sky (empty board)", "points": "+1,500" }
+  ],
+  "screenshots": [
+    {
+      "src": "/img/glimmora/home.webp",
+      "alt": "Glimmora home screen showing the logo, a best score of 1,530 and Continue, New Game and How to Play buttons",
+      "caption": "A puzzle under the aurora"
+    },
+    {
+      "src": "/img/glimmora/gameplay.webp",
+      "alt": "Glimmora gameplay showing a partly filled 8 by 8 board of coloured gems with the score and combo meter above it",
+      "caption": "Fill a line. Watch it glow."
+    }
+  ],
+  "support": {
+    "intro": "Glimmora is made by one person. If something is broken or confusing, tell me and I will read it myself.",
+    "contactUrl": "/#contact",
+    "contactLabel": "Send a message",
+    "faq": [
+      {
+        "question": "How do I play?",
+        "answer": "Drag the gem pieces from the tray onto the 8×8 board. Fill an entire row or column and it clears. The game ends when none of your pieces fit and you have no Nova charges left."
+      },
+      {
+        "question": "What are star gems and the Nova?",
+        "answer": "Some gems carry a star. Clearing five of them charges one Nova, up to a maximum of three. A Nova is a blast you aim yourself that clears a 3×3 area — useful for breaking open a crowded board or setting up a large combo."
+      },
+      {
+        "question": "What is Second Wind?",
+        "answer": "Once per game, when you are out of moves, Second Wind gives you three pieces that are guaranteed to fit plus one Nova charge."
+      },
+      {
+        "question": "How do combos work?",
+        "answer": "Clearing lines on back-to-back turns builds a combo multiplier. The combo survives two turns without a clear and resets on the third."
+      },
+      {
+        "question": "Does Glimmora need an internet connection?",
+        "answer": "No. The game is fully offline. Nothing is uploaded and no account is required."
+      },
+      {
+        "question": "Are there ads or in-app purchases?",
+        "answer": "No. There are no ads, no in-app purchases and no paid upgrades."
+      },
+      {
+        "question": "Can I turn off the sound and vibration?",
+        "answer": "Yes. Open the settings icon on the home screen to toggle sound effects and haptics independently."
+      },
+      {
+        "question": "Is my progress saved?",
+        "answer": "Yes. Your current game, best score and settings are saved on your device, so Continue picks up exactly where you stopped."
+      },
+      {
+        "question": "I lost my progress after reinstalling.",
+        "answer": "Progress is stored only on your device and is removed when the app is deleted. Because Glimmora has no account system, there is no copy to restore from."
+      }
+    ]
+  },
+  "privacy": {
+    "lastUpdated": "5 December 2026",
+    "summary": "Glimmora collects nothing. No accounts, no analytics, no advertising and no tracking of any kind.",
+    "sections": [
+      {
+        "heading": "What the app collects",
+        "body": [
+          "Nothing. Glimmora does not collect, store on a server, share or sell any personal information.",
+          "There are no accounts, logins or sign-ups.",
+          "There is no analytics, advertising or tracking software in the app.",
+          "The app does not access your contacts, photos, location, microphone or camera."
+        ]
+      },
+      {
+        "heading": "What stays on your device",
+        "body": [
+          "Your best score, games-played count, settings (sound and haptics) and the game you are currently playing are saved locally on your device, so you can carry on where you left off.",
+          "This information never leaves your device. Deleting the app deletes it."
+        ]
+      },
+      {
+        "heading": "Children",
+        "body": [
+          "The app is suitable for all ages and collects no data from anyone, including children."
+        ]
+      },
+      {
+        "heading": "Changes",
+        "body": [
+          "If a future version adds features that handle data (for example ads or leaderboards), this policy will be updated before that version is released, and the date above will change."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "body": [
+          "Questions about this policy? Send a message through the contact form on this site and it will reach me directly."
+        ]
+      }
+    ]
+  }
+}
