@@ -160,7 +160,7 @@ a { color: inherit; text-decoration: none; }
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -203,7 +203,7 @@ a { color: inherit; text-decoration: none; }
 
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -461,7 +461,7 @@ a { color: inherit; text-decoration: none; }
 
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -688,7 +688,7 @@ a { color: inherit; text-decoration: none; }
 
 .glimmora-feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 20px;
   margin-top: 36px;
   text-align: left;
@@ -733,7 +733,14 @@ a { color: inherit; text-decoration: none; }
 
 .glimmora-table td { color: var(--g-muted); }
 
-.glimmora-table td:last-child { color: var(--g-ink); font-weight: 600; white-space: nowrap; }
+/* No nowrap here: a long value such as "10 x gems cleared x lines cleared"
+   could not shrink, which held the table at ~396px and forced the whole
+   page to zoom out on phones narrower than that. */
+.glimmora-table td:last-child { color: var(--g-ink); font-weight: 600; }
+
+/* Safety net: if a future row is genuinely too wide, the table scrolls on
+   its own instead of stretching the document. */
+.glimmora-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* --- cross links --- */
 .glimmora-links {
@@ -796,4 +803,14 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 640px) {
   .glimmora-shot { max-width: 220px; }
   .glimmora-shot-row { gap: 20px; }
+  .glimmora-table { font-size: 0.88rem; }
+  .glimmora-table th,
+  .glimmora-table td { padding: 10px 8px; }
+}
+
+@media (max-width: 380px) {
+  .glimmora-hero { padding-top: 32px; }
+  .glimmora-shot { max-width: 100%; }
+  .glimmora-facts { gap: 6px; }
+  .glimmora-facts li { font-size: 0.74rem; padding: 5px 10px; }
 }

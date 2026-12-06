@@ -88,10 +88,12 @@ function scoringHtml(g) {
     <section class="glimmora-scoring">
       <div class="container container-narrow">
         <h2>How scoring works</h2>
+        <div class="glimmora-table-wrap">
         <table class="glimmora-table">
           <thead><tr><th>Event</th><th>Points</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
+        </div>
       </div>
     </section>`;
 }
