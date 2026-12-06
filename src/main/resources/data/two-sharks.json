@@ -1,0 +1,155 @@
+{
+  "name": "2 Sharks",
+  "fullName": "2 Sharks",
+  "tagline": "Two sharks. One pair of thumbs.",
+  "promo": "Steer two hungry sharks at the same time. Tap the left of the screen for the left shark, the right for the right one, and see how deep you can dive before one of them slips up.",
+  "intro": "One dive, two sharks, and a brain that has to split in half.",
+  "heroImage": "/img/2-sharks/icon.png",
+  "heroImageKind": "icon",
+  "heroImageAlt": "2 Sharks app icon",
+  "description": [
+    "Each shark swims its own half of the ocean. Tap the left side of the screen to switch the left shark's lane and the right side for the right shark. Catch the fish, dodge the rocks, and keep both of them fed at once.",
+    "The further you get in a single dive, the deeper the water goes: a sunlit reef gives way to kelp, open ocean, the twilight zone and finally the glowing deep. Pearls you collect along the way unlock new sharks to wear on the next run."
+  ],
+  "availability": {
+    "platforms": "iPhone and iPad",
+    "requires": "iOS 18.0 or later",
+    "price": "Free",
+    "ageRating": "4+",
+    "category": "Arcade",
+    "appStoreUrl": null,
+    "status": "Coming soon to the App Store"
+  },
+  "featuresTitle": "What's in the water",
+  "features": [
+    {
+      "icon": "🦈",
+      "title": "Two sharks at once",
+      "body": "Each half of the screen steers its own shark. Easy to understand in a second, much harder to actually do."
+    },
+    {
+      "icon": "🌊",
+      "title": "Five biomes to reach",
+      "body": "Sunny Reef, Kelp Forest, Open Ocean, Twilight Zone and the Glowing Deep. The water changes as a single dive goes on."
+    },
+    {
+      "icon": "🐟",
+      "title": "Golden fish and bubble shields",
+      "body": "Golden fish are worth chasing, bubble shields buy you one mistake, and high-fiving passing swimmers keeps the run going."
+    },
+    {
+      "icon": "🎩",
+      "title": "Ten sharks to unlock",
+      "body": "Spend pearls on skins from Mint to Golden, with spots, stripes, stars and a crown, sunglasses or a party hat to match."
+    },
+    {
+      "icon": "🎯",
+      "title": "Daily goal and missions",
+      "body": "Three missions at a time plus a daily goal, and a gift that grows for seven days as long as you keep showing up."
+    },
+    {
+      "icon": "🔒",
+      "title": "Offline and private",
+      "body": "No ads, no in-app purchases, no accounts and no tracking. Pearls are earned by playing, never bought."
+    }
+  ],
+  "tableTitle": "Dive deeper",
+  "tableHeadings": ["Biome", "Reached at"],
+  "table": [
+    { "event": "Sunny Reef", "points": "From the start" },
+    { "event": "Kelp Forest", "points": "25 points" },
+    { "event": "Open Ocean", "points": "60 points" },
+    { "event": "Twilight Zone", "points": "110 points" },
+    { "event": "Glowing Deep", "points": "170 points" }
+  ],
+  "screenshots": [],
+  "support": {
+    "intro": "2 Sharks is made by one person. If something is broken or confusing, tell me and I will read it myself.",
+    "contactUrl": "/#contact",
+    "contactLabel": "Send a message",
+    "faq": [
+      {
+        "question": "How do I control both sharks?",
+        "answer": "Tap the left half of the screen to switch the left shark's lane, and the right half for the right shark. Each shark only responds to taps on its own side."
+      },
+      {
+        "question": "How does a dive end?",
+        "answer": "A dive ends when a shark misses a fish or hits a rock. You can spend 60 pearls once to revive and keep the run going."
+      },
+      {
+        "question": "What are pearls for?",
+        "answer": "Pearls unlock shark skins in the wardrobe, from Mint at 150 up to Golden at 5,000. They also pay for a revive. Pearls are only ever earned by playing — they cannot be bought."
+      },
+      {
+        "question": "How do I reach the deeper biomes?",
+        "answer": "Biomes change with your score inside a single dive: Kelp Forest at 25, Open Ocean at 60, Twilight Zone at 110 and the Glowing Deep at 170. Starting a new dive returns you to the Sunny Reef."
+      },
+      {
+        "question": "What are the daily goal and missions?",
+        "answer": "The daily goal is 50 fish for 100 pearls, and it resets each day. Alongside it you always have three missions, which are replaced by new ones as you finish them."
+      },
+      {
+        "question": "How does the daily gift streak work?",
+        "answer": "Collect a gift each day and the streak grows on a seven-day cycle, with the seventh day worth 250 pearls. Missing a day resets it to the start."
+      },
+      {
+        "question": "Can I turn off the sound, music or vibration?",
+        "answer": "Yes. Sound effects, music and haptics each have their own switch in settings."
+      },
+      {
+        "question": "Does it need an internet connection?",
+        "answer": "No. 2 Sharks is fully offline. Nothing is uploaded and no account is required."
+      },
+      {
+        "question": "I lost my pearls and sharks after reinstalling.",
+        "answer": "Progress is stored only on your device and is removed when the app is deleted. Because 2 Sharks has no account system, there is no copy to restore from."
+      }
+    ]
+  },
+  "privacy": {
+    "lastUpdated": "6 December 2026",
+    "summary": "2 Sharks collects nothing. No accounts, no analytics, no advertising and no tracking of any kind.",
+    "sections": [
+      {
+        "heading": "What the app collects",
+        "body": [
+          "Nothing. 2 Sharks does not collect, store on a server, share or sell any personal information.",
+          "There are no accounts, logins or sign-ups.",
+          "There is no analytics, advertising or tracking software in the app.",
+          "The app does not access your contacts, photos, location, microphone or camera."
+        ]
+      },
+      {
+        "heading": "What stays on your device",
+        "body": [
+          "Your pearls, best score, unlocked sharks, missions, daily streak and settings (sound, music and haptics) are saved locally on your device so your progress carries over between dives.",
+          "This information never leaves your device. Deleting the app deletes it."
+        ]
+      },
+      {
+        "heading": "Purchases",
+        "body": [
+          "There are none. Pearls are an in-game reward earned by playing and cannot be bought with real money. The app contains no in-app purchases and no advertising."
+        ]
+      },
+      {
+        "heading": "Children",
+        "body": [
+          "The app is suitable for all ages and collects no data from anyone, including children."
+        ]
+      },
+      {
+        "heading": "Changes",
+        "body": [
+          "If a future version adds features that handle data (for example leaderboards or advertising), this policy will be updated before that version is released, and the date above will change."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "body": [
+          "Questions about this policy? Send a message through the contact form on this site and it will reach me directly."
+        ]
+      }
+    ]
+  }
+}

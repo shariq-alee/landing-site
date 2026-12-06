@@ -49,14 +49,6 @@
       "body": "No ads, no analytics, no in-app purchases. Your scores never leave your device."
     }
   ],
-  "scoring": [
-    { "event": "Place a piece", "points": "1 per gem" },
-    { "event": "Clear lines", "points": "10 × gems cleared × lines cleared" },
-    { "event": "Combo on consecutive turns", "points": "×1.5 at combo 2, ×2 at combo 3, …" },
-    { "event": "Star gem cleared", "points": "+50 and +1 on the Nova meter" },
-    { "event": "Nova blast", "points": "15 per gem destroyed" },
-    { "event": "Perfect Sky (empty board)", "points": "+1,500" }
-  ],
   "screenshots": [
     {
       "src": "/img/glimmora/home.webp",
@@ -151,5 +143,40 @@
         ]
       }
     ]
-  }
+  },
+  "heroImage": "/img/glimmora/banner.webp",
+  "heroImageKind": "banner",
+  "heroImageAlt": "Glimmora logo: four glowing gems under an aurora sky",
+  "featuresTitle": "What makes it Glimmora",
+  "tableTitle": "How scoring works",
+  "tableHeadings": [
+    "Event",
+    "Points"
+  ],
+  "table": [
+    {
+      "event": "Place a piece",
+      "points": "1 per gem"
+    },
+    {
+      "event": "Clear lines",
+      "points": "10 × gems cleared × lines cleared"
+    },
+    {
+      "event": "Combo on consecutive turns",
+      "points": "×1.5 at combo 2, ×2 at combo 3, …"
+    },
+    {
+      "event": "Star gem cleared",
+      "points": "+50 and +1 on the Nova meter"
+    },
+    {
+      "event": "Nova blast",
+      "points": "15 per gem destroyed"
+    },
+    {
+      "event": "Perfect Sky (empty board)",
+      "points": "+1,500"
+    }
+  ]
 }

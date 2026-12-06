@@ -3,20 +3,26 @@ package com.shariq.shariqtech.model;
 import java.util.List;
 
 /**
- * Marketing, support and privacy content for the Glimmora game, loaded from
- * data/glimmora.json. The copy mirrors the game's own App Store listing and
- * privacy policy, so the two cannot drift apart silently.
+ * Marketing, support and privacy content for one game, loaded from a JSON
+ * file under data/. The copy mirrors each game's own App Store listing and
+ * privacy policy, so the site and the store listing cannot drift apart.
  */
-public record Glimmora(
+public record GameContent(
         String name,
         String fullName,
         String tagline,
         String promo,
         String intro,
+        String heroImage,
+        String heroImageKind,
+        String heroImageAlt,
         List<String> description,
         Availability availability,
+        String featuresTitle,
         List<Feature> features,
-        List<ScoreRule> scoring,
+        String tableTitle,
+        List<String> tableHeadings,
+        List<Row> table,
         List<Screenshot> screenshots,
         Support support,
         Privacy privacy
@@ -34,7 +40,7 @@ public record Glimmora(
 
     public record Feature(String icon, String title, String body) {}
 
-    public record ScoreRule(String event, String points) {}
+    public record Row(String event, String points) {}
 
     public record Screenshot(String src, String alt, String caption) {}
 

@@ -1,6 +1,6 @@
-// Every Glimmora page renders itself from its own endpoint, so editing
-// data/glimmora.json is enough to change the marketing copy, the support
-// answers or the privacy policy.
+// Shared renderer for the game product / support / privacy pages.
+// Each page names its own API base in data-api on the root element, so the
+// same code serves Glimmora, 2 Sharks and anything added later.
 
 function esc(str) {
   const div = document.createElement('div');
@@ -15,7 +15,7 @@ async function getJson(url) {
 }
 
 function fail(el, what) {
-  el.innerHTML = `<p class="glimmora-empty">Couldn't load ${what} right now.</p>`;
+  el.innerHTML = `<p class="gamepage-empty">Couldn't load ${what} right now.</p>`;
 }
 
 /* ---------------- product page ---------------- */
@@ -23,19 +23,23 @@ function fail(el, what) {
 function heroHtml(g) {
   const a = g.availability;
   const cta = a.appStoreUrl
-    ? `<a class="btn btn-primary glimmora-cta" href="${esc(a.appStoreUrl)}">Download on the App Store</a>`
-    : `<span class="glimmora-cta-soon">${esc(a.status)}</span>`;
+    ? `<a class="btn btn-primary gamepage-cta" href="${esc(a.appStoreUrl)}">Download on the App Store</a>`
+    : `<span class="gamepage-cta-soon">${esc(a.status)}</span>`;
+
+  const hero = g.heroImage
+    ? `<img class="gamepage-hero-img gamepage-hero-${esc(g.heroImageKind || 'banner')}"
+            src="${esc(g.heroImage)}" alt="${esc(g.heroImageAlt || g.name)}" loading="eager">`
+    : '';
 
   return `
-    <section class="glimmora-hero">
+    <section class="gamepage-hero">
       <div class="container">
-        <img class="glimmora-banner" src="/img/glimmora/banner.webp"
-             alt="Glimmora logo: four glowing gems under an aurora sky" loading="eager">
-        <h1 class="glimmora-title">${esc(g.fullName)}</h1>
-        <p class="glimmora-tagline">${esc(g.tagline)}</p>
-        <p class="glimmora-promo">${esc(g.promo)}</p>
-        <div class="glimmora-actions">${cta}</div>
-        <ul class="glimmora-facts">
+        ${hero}
+        <h1 class="gamepage-title">${esc(g.fullName)}</h1>
+        <p class="gamepage-tagline">${esc(g.tagline)}</p>
+        <p class="gamepage-promo">${esc(g.promo)}</p>
+        <div class="gamepage-actions">${cta}</div>
+        <ul class="gamepage-facts">
           <li>${esc(a.platforms)}</li>
           <li>${esc(a.price)}</li>
           <li>${esc(a.ageRating)}</li>
@@ -47,50 +51,51 @@ function heroHtml(g) {
 }
 
 function shotsHtml(g) {
-  const shots = g.screenshots.map(s => `
-    <figure class="glimmora-shot">
+  const shots = (g.screenshots || []).map(s => `
+    <figure class="gamepage-shot">
       <img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy">
       <figcaption>${esc(s.caption)}</figcaption>
     </figure>`).join('');
 
   return `
-    <section class="glimmora-shots">
+    <section class="gamepage-shots">
       <div class="container">
         <h2>${esc(g.intro)}</h2>
-        ${g.description.map(p => `<p class="glimmora-lede">${esc(p)}</p>`).join('')}
-        <div class="glimmora-shot-row">${shots}</div>
+        ${g.description.map(p => `<p class="gamepage-lede">${esc(p)}</p>`).join('')}
+        ${shots ? `<div class="gamepage-shot-row">${shots}</div>` : ''}
       </div>
     </section>`;
 }
 
 function featuresHtml(g) {
   const cards = g.features.map(f => `
-    <div class="glimmora-feature">
-      <div class="glimmora-feature-icon" aria-hidden="true">${esc(f.icon)}</div>
+    <div class="gamepage-feature">
+      <div class="gamepage-feature-icon" aria-hidden="true">${esc(f.icon)}</div>
       <h3>${esc(f.title)}</h3>
       <p>${esc(f.body)}</p>
     </div>`).join('');
 
   return `
-    <section class="glimmora-features">
+    <section class="gamepage-features">
       <div class="container">
-        <h2>What makes it Glimmora</h2>
-        <div class="glimmora-feature-grid">${cards}</div>
+        <h2>${esc(g.featuresTitle || 'Features')}</h2>
+        <div class="gamepage-feature-grid">${cards}</div>
       </div>
     </section>`;
 }
 
-function scoringHtml(g) {
-  const rows = g.scoring.map(r => `
+function tableHtml(g) {
+  if (!g.table || !g.table.length) return '';
+  const rows = g.table.map(r => `
     <tr><td>${esc(r.event)}</td><td>${esc(r.points)}</td></tr>`).join('');
 
   return `
-    <section class="glimmora-scoring">
+    <section class="gamepage-scoring">
       <div class="container container-narrow">
-        <h2>How scoring works</h2>
-        <div class="glimmora-table-wrap">
-        <table class="glimmora-table">
-          <thead><tr><th>Event</th><th>Points</th></tr></thead>
+        <h2>${esc(g.tableTitle)}</h2>
+        <div class="gamepage-table-wrap">
+        <table class="gamepage-table">
+          <thead><tr><th>${esc(g.tableHeadings[0])}</th><th>${esc(g.tableHeadings[1])}</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
         </div>
@@ -98,30 +103,31 @@ function scoringHtml(g) {
     </section>`;
 }
 
-function footerLinksHtml() {
+function linksHtml(base) {
   return `
-    <section class="glimmora-links">
+    <section class="gamepage-links">
       <div class="container">
-        <a href="/glimmora/support">Support &amp; FAQ</a>
-        <a href="/glimmora/privacy">Privacy Policy</a>
+        <a href="${esc(base)}/support">Support &amp; FAQ</a>
+        <a href="${esc(base)}/privacy">Privacy Policy</a>
       </div>
     </section>`;
 }
 
 async function initProductPage() {
-  const root = document.getElementById('glimmora-root');
+  const root = document.getElementById('game-root');
   if (!root) return;
+  const api = root.dataset.api;
 
   let g;
   try {
-    g = await getJson('/api/glimmora');
+    g = await getJson(api);
   } catch (e) {
     fail(root, 'the page');
     return;
   }
 
   document.title = `${g.fullName} — Shariq Tech`;
-  root.innerHTML = heroHtml(g) + shotsHtml(g) + featuresHtml(g) + scoringHtml(g) + footerLinksHtml();
+  root.innerHTML = heroHtml(g) + shotsHtml(g) + featuresHtml(g) + tableHtml(g) + linksHtml(root.dataset.base);
 }
 
 /* ---------------- support page ---------------- */
@@ -132,7 +138,7 @@ async function initSupportPage() {
 
   let s;
   try {
-    s = await getJson('/api/glimmora/support');
+    s = await getJson(root.dataset.api + '/support');
   } catch (e) {
     fail(root, 'support');
     return;
@@ -143,8 +149,8 @@ async function initSupportPage() {
   contact.textContent = s.contactLabel;
   contact.href = s.contactUrl;
 
-  root.innerHTML = `<div class="glimmora-faq">` + s.faq.map(item => `
-    <details class="glimmora-faq-item">
+  root.innerHTML = `<div class="gamepage-faq">` + s.faq.map(item => `
+    <details class="gamepage-faq-item">
       <summary>${esc(item.question)}</summary>
       <p>${esc(item.answer)}</p>
     </details>`).join('') + `</div>`;
@@ -158,7 +164,7 @@ async function initPrivacyPage() {
 
   let p;
   try {
-    p = await getJson('/api/glimmora/privacy');
+    p = await getJson(root.dataset.api + '/privacy');
   } catch (e) {
     fail(root, 'the privacy policy');
     return;
@@ -168,7 +174,7 @@ async function initPrivacyPage() {
   document.getElementById('privacy-updated').textContent = 'Last updated: ' + p.lastUpdated;
 
   root.innerHTML = p.sections.map(section => `
-    <section class="glimmora-policy">
+    <section class="gamepage-policy">
       <h2>${esc(section.heading)}</h2>
       ${section.body.map(line => `<p>${esc(line)}</p>`).join('')}
     </section>`).join('');

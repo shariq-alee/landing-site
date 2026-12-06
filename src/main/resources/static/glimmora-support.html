@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body class="glimmora-page">
+<body class="game-page theme-glimmora">
 
 <header class="site-header">
   <div class="container header-inner">
@@ -34,17 +34,17 @@
 </header>
 
 <main>
-  <section class="glimmora-sub-header">
+  <section class="gamepage-sub-header">
     <div class="container container-narrow">
-      <a href="/glimmora" class="link-arrow glimmora-back">&larr; Glimmora</a>
+      <a href="/glimmora" class="link-arrow gamepage-back">&larr; Glimmora</a>
       <h1>Support</h1>
-      <p class="glimmora-sub-intro" id="support-intro"></p>
-      <a class="btn btn-primary glimmora-cta" id="support-contact" href="/#contact">Send a message</a>
+      <p class="gamepage-sub-intro" id="support-intro"></p>
+      <a class="btn btn-primary gamepage-cta" id="support-contact" href="/#contact">Send a message</a>
     </div>
   </section>
-  <section class="glimmora-sub-body">
-    <div class="container container-narrow" id="support-root">
-      <p class="glimmora-loading">Loading&hellip;</p>
+  <section class="gamepage-sub-body">
+    <div class="container container-narrow" id="support-root" data-api="/api/glimmora">
+      <p class="gamepage-loading">Loading&hellip;</p>
     </div>
   </section>
 </main>
@@ -55,7 +55,7 @@
   </div>
 </footer>
 
-<script src="/js/glimmora.js"></script>
+<script src="/js/game-page.js"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

@@ -531,59 +531,89 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ===================================================================
-   Glimmora product, support and privacy pages.
-   Scoped to .glimmora-page so the aurora theme cannot leak into the
-   rest of the site, which stays light.
+   Shared shell for the game product / support / privacy pages.
+   Scoped to .game-page so a dark theme cannot leak into the rest of
+   the site; each game supplies its own palette via a theme class.
    =================================================================== */
-.glimmora-page {
+.game-page {
   --g-ink: #f4f1ff;
   --g-muted: #b9b2d8;
   --g-line: rgba(255, 255, 255, 0.12);
   --g-panel: rgba(255, 255, 255, 0.06);
   --g-accent: #7cc9ff;
   --g-accent-2: #f58ae0;
-  background: #140f29;
-  background-image:
-    radial-gradient(1100px 620px at 12% -8%, rgba(32, 194, 173, 0.30), transparent 60%),
-    radial-gradient(1000px 680px at 88% 8%, rgba(166, 88, 240, 0.38), transparent 62%),
-    radial-gradient(900px 700px at 60% 100%, rgba(226, 85, 170, 0.26), transparent 60%);
+  background: var(--g-bg);
+  background-image: var(--g-bg-image);
   background-attachment: fixed;
   color: var(--g-ink);
 }
 
-.glimmora-page .site-header {
+/* Glimmora: aurora over deep violet. */
+.theme-glimmora {
+  --g-bg: #140f29;
+  --g-bg-image:
+    radial-gradient(1100px 620px at 12% -8%, rgba(32, 194, 173, 0.30), transparent 60%),
+    radial-gradient(1000px 680px at 88% 8%, rgba(166, 88, 240, 0.38), transparent 62%),
+    radial-gradient(900px 700px at 60% 100%, rgba(226, 85, 170, 0.26), transparent 60%);
+}
+
+/* 2 Sharks: sunlit reef fading to the glowing deep, matching the biomes. */
+.theme-sharks {
+  --g-ink: #eaf7ff;
+  --g-muted: #a8c6dc;
+  --g-accent: #44d7e8;
+  --g-accent-2: #ffb24d;
+  --g-bg: #04132b;
+  --g-bg-image:
+    radial-gradient(1000px 600px at 15% -10%, rgba(34, 199, 224, 0.34), transparent 62%),
+    radial-gradient(1000px 700px at 85% 6%, rgba(22, 118, 200, 0.40), transparent 64%),
+    radial-gradient(900px 680px at 55% 100%, rgba(12, 196, 170, 0.20), transparent 60%);
+}
+
+.game-page .site-header {
   background: rgba(14, 10, 32, 0.82);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--g-line);
 }
 
-.glimmora-page .logo,
-.glimmora-page .nav-links a:hover { color: var(--g-ink); }
-.glimmora-page .nav-links { color: var(--g-muted); }
-.glimmora-page .site-footer {
+.game-page .logo,
+.game-page .nav-links a:hover { color: var(--g-ink); }
+.game-page .nav-links { color: var(--g-muted); }
+.game-page .site-footer {
   color: var(--g-muted);
   border-top: 1px solid var(--g-line);
 }
 
-.glimmora-loading, .glimmora-empty {
+.gamepage-loading, .gamepage-empty {
   text-align: center;
   color: var(--g-muted);
   padding: 80px 20px;
 }
 
 /* --- hero --- */
-.glimmora-hero { padding: 48px 0 24px; text-align: center; }
+.gamepage-hero { padding: 48px 0 24px; text-align: center; }
 
-.glimmora-banner {
-  width: 100%;
-  max-width: 860px;
+.gamepage-hero-img {
   height: auto;
-  border-radius: 18px;
   border: 1px solid var(--g-line);
   box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
 }
 
-.glimmora-title {
+/* A wide key-art banner fills the column. */
+.gamepage-hero-banner {
+  width: 100%;
+  max-width: 860px;
+  border-radius: 18px;
+}
+
+/* An app icon is square, so cap it rather than stretching it across. */
+.gamepage-hero-icon {
+  width: clamp(120px, 34vw, 168px);
+  aspect-ratio: 1 / 1;
+  border-radius: 24%;
+}
+
+.gamepage-title {
   font-size: clamp(2rem, 4.4vw, 3rem);
   margin: 32px 0 10px;
   background: linear-gradient(100deg, var(--g-accent), #b58bff 45%, var(--g-accent-2));
@@ -592,23 +622,23 @@ a { color: inherit; text-decoration: none; }
   color: transparent;
 }
 
-.glimmora-tagline {
+.gamepage-tagline {
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--g-ink);
   margin: 0 0 18px;
 }
 
-.glimmora-promo {
+.gamepage-promo {
   max-width: 620px;
   margin: 0 auto 28px;
   color: var(--g-muted);
   font-size: 1.02rem;
 }
 
-.glimmora-actions { margin-bottom: 26px; }
+.gamepage-actions { margin-bottom: 26px; }
 
-.glimmora-cta-soon {
+.gamepage-cta-soon {
   display: inline-block;
   padding: 12px 24px;
   border-radius: 999px;
@@ -619,7 +649,7 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--g-line);
 }
 
-.glimmora-facts {
+.gamepage-facts {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -629,7 +659,7 @@ a { color: inherit; text-decoration: none; }
   margin: 0;
 }
 
-.glimmora-facts li {
+.gamepage-facts li {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--g-muted);
@@ -640,17 +670,17 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* --- screenshots --- */
-.glimmora-shots { padding: 64px 0 24px; text-align: center; }
+.gamepage-shots { padding: 64px 0 24px; text-align: center; }
 
-.glimmora-shots h2,
-.glimmora-features h2,
-.glimmora-scoring h2 {
+.gamepage-shots h2,
+.gamepage-features h2,
+.gamepage-scoring h2 {
   font-size: 1.7rem;
   margin: 0 0 18px;
   color: var(--g-ink);
 }
 
-.glimmora-lede {
+.gamepage-lede {
   max-width: 660px;
   margin: 0 auto 16px;
   color: var(--g-muted);
@@ -658,7 +688,7 @@ a { color: inherit; text-decoration: none; }
   text-align: left;
 }
 
-.glimmora-shot-row {
+.gamepage-shot-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -666,9 +696,9 @@ a { color: inherit; text-decoration: none; }
   margin-top: 40px;
 }
 
-.glimmora-shot { margin: 0; max-width: 270px; }
+.gamepage-shot { margin: 0; max-width: 270px; }
 
-.glimmora-shot img {
+.gamepage-shot img {
   width: 100%;
   height: auto;
   border-radius: 26px;
@@ -676,7 +706,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 28px 60px -26px rgba(0, 0, 0, 0.85);
 }
 
-.glimmora-shot figcaption {
+.gamepage-shot figcaption {
   margin-top: 14px;
   font-size: 0.9rem;
   font-weight: 600;
@@ -684,9 +714,9 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* --- features --- */
-.glimmora-features { padding: 72px 0; text-align: center; }
+.gamepage-features { padding: 72px 0; text-align: center; }
 
-.glimmora-feature-grid {
+.gamepage-feature-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 20px;
@@ -694,23 +724,23 @@ a { color: inherit; text-decoration: none; }
   text-align: left;
 }
 
-.glimmora-feature {
+.gamepage-feature {
   background: var(--g-panel);
   border: 1px solid var(--g-line);
   border-radius: 16px;
   padding: 24px 22px;
 }
 
-.glimmora-feature-icon { font-size: 1.5rem; margin-bottom: 10px; }
+.gamepage-feature-icon { font-size: 1.5rem; margin-bottom: 10px; }
 
-.glimmora-feature h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--g-ink); }
+.gamepage-feature h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--g-ink); }
 
-.glimmora-feature p { margin: 0; color: var(--g-muted); font-size: 0.93rem; }
+.gamepage-feature p { margin: 0; color: var(--g-muted); font-size: 0.93rem; }
 
 /* --- scoring --- */
-.glimmora-scoring { padding: 0 0 72px; text-align: center; }
+.gamepage-scoring { padding: 0 0 72px; text-align: center; }
 
-.glimmora-table {
+.gamepage-table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 24px;
@@ -718,66 +748,66 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.95rem;
 }
 
-.glimmora-table th,
-.glimmora-table td {
+.gamepage-table th,
+.gamepage-table td {
   padding: 12px 14px;
   border-bottom: 1px solid var(--g-line);
 }
 
-.glimmora-table th {
+.gamepage-table th {
   color: var(--g-ink);
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.glimmora-table td { color: var(--g-muted); }
+.gamepage-table td { color: var(--g-muted); }
 
 /* No nowrap here: a long value such as "10 x gems cleared x lines cleared"
    could not shrink, which held the table at ~396px and forced the whole
    page to zoom out on phones narrower than that. */
-.glimmora-table td:last-child { color: var(--g-ink); font-weight: 600; }
+.gamepage-table td:last-child { color: var(--g-ink); font-weight: 600; }
 
 /* Safety net: if a future row is genuinely too wide, the table scrolls on
    its own instead of stretching the document. */
-.glimmora-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gamepage-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* --- cross links --- */
-.glimmora-links {
+.gamepage-links {
   padding: 0 0 80px;
   display: flex;
   justify-content: center;
 }
 
-.glimmora-links .container {
+.gamepage-links .container {
   display: flex;
   justify-content: center;
   gap: 28px;
 }
 
-.glimmora-links a {
+.gamepage-links a {
   font-weight: 600;
   font-size: 0.95rem;
   color: var(--g-accent);
   border-bottom: 1px solid transparent;
 }
 
-.glimmora-links a:hover { border-bottom-color: var(--g-accent); }
+.gamepage-links a:hover { border-bottom-color: var(--g-accent); }
 
 /* --- support and privacy pages --- */
-.glimmora-sub-header { padding: 56px 0 8px; }
+.gamepage-sub-header { padding: 56px 0 8px; }
 
-.glimmora-back { display: inline-block; margin-bottom: 20px; color: var(--g-accent); }
+.gamepage-back { display: inline-block; margin-bottom: 20px; color: var(--g-accent); }
 
-.glimmora-sub-header h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin: 0 0 14px; }
+.gamepage-sub-header h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin: 0 0 14px; }
 
-.glimmora-sub-intro { color: var(--g-muted); font-size: 1.02rem; margin: 0 0 20px; }
+.gamepage-sub-intro { color: var(--g-muted); font-size: 1.02rem; margin: 0 0 20px; }
 
-.glimmora-updated { color: var(--g-muted); font-size: 0.85rem; margin: 0; }
+.gamepage-updated { color: var(--g-muted); font-size: 0.85rem; margin: 0; }
 
-.glimmora-sub-body { padding: 24px 0 90px; }
+.gamepage-sub-body { padding: 24px 0 90px; }
 
-.glimmora-faq-item {
+.gamepage-faq-item {
   background: var(--g-panel);
   border: 1px solid var(--g-line);
   border-radius: 12px;
@@ -785,32 +815,32 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 12px;
 }
 
-.glimmora-faq-item summary {
+.gamepage-faq-item summary {
   cursor: pointer;
   font-weight: 600;
   color: var(--g-ink);
   font-size: 0.98rem;
 }
 
-.glimmora-faq-item p { margin: 12px 0 2px; color: var(--g-muted); font-size: 0.95rem; }
+.gamepage-faq-item p { margin: 12px 0 2px; color: var(--g-muted); font-size: 0.95rem; }
 
-.glimmora-policy { margin-bottom: 34px; }
+.gamepage-policy { margin-bottom: 34px; }
 
-.glimmora-policy h2 { font-size: 1.2rem; margin: 0 0 12px; color: var(--g-ink); }
+.gamepage-policy h2 { font-size: 1.2rem; margin: 0 0 12px; color: var(--g-ink); }
 
-.glimmora-policy p { margin: 0 0 12px; color: var(--g-muted); font-size: 0.98rem; line-height: 1.7; }
+.gamepage-policy p { margin: 0 0 12px; color: var(--g-muted); font-size: 0.98rem; line-height: 1.7; }
 
 @media (max-width: 640px) {
-  .glimmora-shot { max-width: 220px; }
-  .glimmora-shot-row { gap: 20px; }
-  .glimmora-table { font-size: 0.88rem; }
-  .glimmora-table th,
-  .glimmora-table td { padding: 10px 8px; }
+  .gamepage-shot { max-width: 220px; }
+  .gamepage-shot-row { gap: 20px; }
+  .gamepage-table { font-size: 0.88rem; }
+  .gamepage-table th,
+  .gamepage-table td { padding: 10px 8px; }
 }
 
 @media (max-width: 380px) {
-  .glimmora-hero { padding-top: 32px; }
-  .glimmora-shot { max-width: 100%; }
-  .glimmora-facts { gap: 6px; }
-  .glimmora-facts li { font-size: 0.74rem; padding: 5px 10px; }
+  .gamepage-hero { padding-top: 32px; }
+  .gamepage-shot { max-width: 100%; }
+  .gamepage-facts { gap: 6px; }
+  .gamepage-facts li { font-size: 0.74rem; padding: 5px 10px; }
 }
