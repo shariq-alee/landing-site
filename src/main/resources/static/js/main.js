@@ -4,6 +4,21 @@ const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 const submitBtn = document.getElementById('submit-btn');
 
+// Buttons with data-prefill start the contact message for the visitor,
+// unless they have already typed something.
+document.querySelectorAll('[data-prefill]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const messageEl = document.getElementById('message');
+    if (messageEl && !messageEl.value.trim()) {
+      messageEl.value = link.dataset.prefill;
+      setTimeout(() => {
+        messageEl.focus({ preventScroll: true });
+        messageEl.setSelectionRange(messageEl.value.length, messageEl.value.length);
+      }, 400);
+    }
+  });
+});
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
 
