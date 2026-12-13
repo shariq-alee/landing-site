@@ -809,7 +809,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Ribbons ---------- */
 .ribbons { padding: 20px 0 60px; overflow: hidden; }
-.ribbons svg { display: block; width: 100%; height: clamp(240px, 30vw, 420px); overflow: visible; }
+.ribbons svg { display: block; width: 100%; height: clamp(250px, 30vw, 420px); }
 
 .ribbon-band { fill: none; stroke-width: 74; stroke-linecap: butt; }
 .band-a { stroke: var(--color-primary); }
@@ -1972,6 +1972,12 @@ section[id] { scroll-margin-top: 80px; }
 }
 
 .policy-page { padding-top: 8px; }
+
+@media (max-width: 560px) {
+  .principles { padding-bottom: 40px; }
+  .ribbons { padding: 0 0 10px; }
+  .topics { padding-top: 40px; }
+}
 
 @media (max-width: 400px) {
   .viz-endpoints li:nth-child(3) { display: none; }
