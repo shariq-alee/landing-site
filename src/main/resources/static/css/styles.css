@@ -523,6 +523,132 @@ a { color: inherit; text-decoration: none; }
 .bento-api { grid-column: span 3; }
 .bento-cloud { grid-column: span 3; }
 .bento-arch, .bento-cert, .bento-ai { grid-column: span 2; }
+.bento-ios {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  min-height: 400px;
+  overflow: hidden;
+  position: relative;
+}
+.bento-ios::after {
+  content: '';
+  position: absolute;
+  right: -10%;
+  bottom: -40%;
+  width: 70%;
+  height: 120%;
+  background: radial-gradient(closest-side, rgba(79, 107, 255, 0.35), transparent);
+  pointer-events: none;
+}
+.bento-ios .card-text p { max-width: 440px; }
+.ios-points {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ios-points li {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+.viz-phone {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 330px;
+}
+.phone {
+  position: absolute;
+  top: 12px;
+  width: 230px;
+  height: 420px;
+  padding: 10px;
+  border-radius: 42px;
+  background: linear-gradient(160deg, #2a2f45, #0d0f18 60%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 30px 80px -20px rgba(79, 107, 255, 0.5);
+  transition: transform 0.6s var(--ease);
+}
+.bento-ios:hover .phone, .bento-ios.is-focus .phone { transform: translateY(-8px); }
+.phone-island {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  margin-left: -35px;
+  border-radius: 12px;
+  background: #000;
+  z-index: 2;
+}
+.phone-screen {
+  height: 100%;
+  padding: 46px 16px 16px;
+  border-radius: 33px;
+  background: #0a0c14;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+}
+.ph-hello { margin: 0; color: var(--color-text-faint); font-size: 0.68rem; }
+.ph-title { margin: 2px 0 14px; font-size: 1.05rem; font-weight: 500; color: var(--color-text); letter-spacing: -0.02em; }
+.ph-row {
+  display: grid;
+  grid-template-columns: 7px 1fr auto;
+  gap: 7px;
+  align-items: center;
+  padding: 10px 9px;
+  font-size: 0.68rem;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-muted);
+}
+.ph-row span:nth-child(2) { white-space: nowrap; }
+.ph-row b { font-weight: 500; color: var(--color-text); white-space: nowrap; }
+.ph-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-text-faint); }
+.ph-dot.ok { background: #5fd38d; }
+.ph-dot.live { background: var(--color-accent); animation: ph-blink 1.6s ease-in-out infinite; }
+@keyframes ph-blink { 50% { opacity: 0.3; } }
+.ph-pay {
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 500;
+  color: #0a0c14;
+  background: #fff;
+}
+.phone-toast {
+  position: absolute;
+  top: 70px;
+  right: 2%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--color-text);
+  background: rgba(20, 24, 40, 0.75);
+  border: 1px solid var(--color-border-strong);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  z-index: 3;
+  animation: toast-float 5s ease-in-out infinite;
+}
+@keyframes toast-float { 50% { transform: translateY(-6px); } }
 
 .bento-api, .bento-cloud { display: flex; flex-direction: column; gap: 28px; min-height: 380px; }
 .bento-api::after, .bento-cloud::after, .bento-cert::after {
@@ -1540,6 +1666,9 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 900px) {
   .bento-api, .bento-cloud { grid-column: span 6; }
   .bento-arch, .bento-cert, .bento-ai { grid-column: span 6; }
+  .bento-ios { grid-template-columns: 1fr; gap: 28px; }
+  .viz-phone { min-height: 300px; }
+  .phone-toast { display: none; }
   .about-inner, .principles-inner, .contact-card, .faq-inner { grid-template-columns: 1fr; gap: 40px; }
   .faq-intro { position: static; }
   .principles-intro { position: static; }

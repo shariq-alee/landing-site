@@ -35,14 +35,15 @@ public class SeoController {
             # Shariq Tech
 
             > Shariq Tech is the independent practice of Shariq, a backend and cloud engineer \
-            and AWS Certified Developer – Associate. Shariq builds Java and Spring Boot APIs, \
-            runs them on Kubernetes (including Amazon EKS) and AWS, reviews and modernises \
+            and AWS Certified Developer – Associate. Shariq builds Java and Spring Boot APIs \
+            and native iOS apps, runs them on Kubernetes (including Amazon EKS) and AWS, reviews and modernises \
             existing systems, and adds Apple Pay to websites, online stores and iOS apps for \
             businesses in Pakistan.
 
             ## Services
 
             - Backend and API development: REST and reactive APIs in Java and Spring Boot, with clear domain boundaries and test coverage.
+            - iOS app development: native iPhone apps in Swift and SwiftUI, built together with their backend, including sign-in, Apple Pay, push notifications, TestFlight and App Store release.
             - Cloud and Kubernetes: Docker images, Kubernetes and Amazon EKS deployments, Helm charts and CI/CD pipelines.
             - Architecture and consulting: system design reviews, legacy modernisation, and dependency and security remediation.
             - Apple Pay integration in Pakistan: Apple Pay for Shopify, WooCommerce and custom websites through a local payment gateway (including domain verification), inside iOS apps, and through payment links and QR codes.
