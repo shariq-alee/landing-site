@@ -276,3 +276,80 @@ if (typingEl) {
     tick();
   }
 }
+
+/* ---------- Scroll reveal: fade sections and cards up as they arrive ---------- */
+const REVEAL_SELECTORS = [
+  '.strip-label', '.section-head', '.section-heading-row', '.card', '.center-cta',
+  '.apple-pay-intro > *', '.checkout-mock', '.apple-pay-note',
+  '.about-visual', '.about-copy', '.principles-intro', '.faq-intro', '.faq-item',
+  '.topic-index li', '.blog-card', '.contact-copy', '.contact-form', '.ribbons svg',
+];
+
+let revealNew = () => {};
+
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+  const prepareReveal = (root) => {
+    root.querySelectorAll(REVEAL_SELECTORS.join(',')).forEach((el) => {
+      if (el.classList.contains('reveal') || el.closest('.hero')) return;
+      // Siblings that arrive together come in one after another.
+      const index = [...el.parentElement.children].filter(c => c.matches(REVEAL_SELECTORS.join(','))).indexOf(el);
+      el.style.setProperty('--d', `${Math.min(index, 5) * 90}ms`);
+      el.classList.add('reveal');
+      revealObserver.observe(el);
+    });
+  };
+  prepareReveal(document);
+
+  revealNew = prepareReveal;
+}
+
+/* ---------- Touch screens: the item in the middle of the screen gets the hover look ---------- */
+const touchOnly = window.matchMedia('(hover: none)').matches;
+let focusObserver = null;
+
+function watchFocus(root) {
+  if (!focusObserver) return;
+  root.querySelectorAll('.card, .blog-card, .topic-index a').forEach((el) => {
+    if (el.dataset.focusWatched) return;
+    el.dataset.focusWatched = '1';
+    focusObserver.observe(el);
+  });
+}
+
+if (touchOnly && 'IntersectionObserver' in window) {
+  const topicIndex = document.querySelector('.topic-index');
+  // A thin band across the middle of the screen: whatever crosses it is "hovered".
+  // Of everything inside the band, only the one closest to the centre lights up.
+  const inBand = new Set();
+  focusObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => (entry.isIntersecting ? inBand.add(entry.target) : inBand.delete(entry.target)));
+    const mid = window.innerHeight / 2;
+    let closest = null;
+    let best = Infinity;
+    inBand.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < best) { best = d; closest = el; }
+    });
+    document.querySelectorAll('.is-focus').forEach(el => el !== closest && el.classList.remove('is-focus'));
+    if (closest) closest.classList.add('is-focus');
+    if (topicIndex) topicIndex.classList.toggle('has-focus', !!topicIndex.querySelector('a.is-focus'));
+  }, { rootMargin: '-40% 0px -40% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
+  watchFocus(document);
+}
+
+// Article cards are rendered after the page loads, so pick them up when they appear.
+const blogGrid = document.getElementById('home-blog-grid');
+if (blogGrid) {
+  new MutationObserver(() => { revealNew(blogGrid); watchFocus(blogGrid); })
+    .observe(blogGrid, { childList: true });
+}

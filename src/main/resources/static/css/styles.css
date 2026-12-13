@@ -164,6 +164,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(0.97); transition-duration: 0.1s; }
 
 .btn-primary {
   background: #fff;
@@ -450,7 +451,7 @@ a { color: inherit; text-decoration: none; }
   transition: border-color 0.3s ease, transform 0.4s var(--ease);
 }
 
-.card:hover { border-color: var(--color-border-strong); transform: translateY(-3px); }
+.card:hover, .card.is-focus { border-color: var(--color-border-strong); transform: translateY(-3px); }
 
 .card h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .card p { margin: 0; color: var(--color-text-muted); font-size: 0.92rem; }
@@ -515,7 +516,15 @@ a { color: inherit; text-decoration: none; }
   color: var(--color-text);
 }
 
-.viz-endpoints li:nth-child(1) { background: rgba(79, 107, 255, 0.12); }
+.viz-endpoints li { animation: row-ping 6s var(--ease) infinite; }
+.viz-endpoints li:nth-child(2) { animation-delay: 1.5s; }
+.viz-endpoints li:nth-child(3) { animation-delay: 3s; }
+.viz-endpoints li:nth-child(4) { animation-delay: 4.5s; }
+
+@keyframes row-ping {
+  0%, 25%, 100% { background: transparent; }
+  6%, 18% { background: rgba(79, 107, 255, 0.14); }
+}
 .viz-endpoints em { margin-left: auto; font-style: normal; color: #7ee2a8; }
 .viz-endpoints em.up { color: var(--color-accent); }
 
@@ -868,12 +877,12 @@ a { color: inherit; text-decoration: none; }
   transition: opacity 0.3s ease;
 }
 
-.topic-index:hover .t-name { color: #22263a; }
-.topic-index a:hover { padding-left: 20px; }
-.topic-index a:hover::before { opacity: 1; }
-.topic-index a:hover .t-name { color: var(--color-text); }
-.topic-index a:hover .t-desc { opacity: 1; translate: 0 0; }
-.topic-index a:hover .t-arrow { color: var(--color-text); transform: rotate(-45deg); }
+.topic-index:hover .t-name, .topic-index.has-focus .t-name { color: #22263a; }
+.topic-index a:hover, .topic-index a.is-focus { padding-left: 20px; }
+.topic-index a:hover::before, .topic-index a.is-focus::before { opacity: 1; }
+.topic-index a:hover .t-name, .topic-index a.is-focus .t-name { color: var(--color-text); }
+.topic-index a:hover .t-desc, .topic-index a.is-focus .t-desc { opacity: 1; translate: 0 0; }
+.topic-index a:hover .t-arrow, .topic-index a.is-focus .t-arrow { color: var(--color-text); transform: rotate(-45deg); }
 
 /* ---------- Blog: shared card grid ---------- */
 .section-heading-row {
@@ -923,7 +932,7 @@ a { color: inherit; text-decoration: none; }
   transition: transform 0.4s var(--ease), border-color 0.3s ease, box-shadow 0.4s ease;
 }
 
-.blog-card:hover {
+.blog-card:hover, .blog-card.is-focus {
   transform: translateY(-4px);
   border-color: rgba(169, 184, 255, 0.35);
   box-shadow: 0 30px 60px -30px rgba(79, 107, 255, 0.6);
@@ -995,7 +1004,7 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(0 0 6px rgba(var(--hue), 0.9));
 }
 
-.blog-card:hover .cover-tile { transform: translateY(-4px) scale(1.04); }
+.blog-card:hover .cover-tile, .blog-card.is-focus .cover-tile { transform: translateY(-4px) scale(1.04); }
 
 .article-cover .cover-ring { width: 220px; height: 220px; }
 .article-cover .cover-tile { width: 88px; height: 88px; border-radius: 24px; }
@@ -1510,6 +1519,7 @@ a { color: inherit; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1 !important; }
   html { scroll-behavior: auto; }
   .marquee { overflow-x: auto; }
 }
@@ -1965,4 +1975,40 @@ section[id] { scroll-margin-top: 80px; }
 
 @media (max-width: 400px) {
   .viz-endpoints li:nth-child(3) { display: none; }
+}
+
+/* ===================================================================
+   Motion that works without a mouse, so phones get it too.
+   =================================================================== */
+
+/* Hero entrance: each piece rises in turn */
+.hero-inner > *, .hero-title .line {
+  animation: rise 1s var(--ease) both;
+}
+.hero-inner > .announce-pill { animation-delay: 0.1s; }
+.hero-title .line:nth-child(1) { animation-delay: 0.22s; }
+.hero-title .line:nth-child(2) { animation-delay: 0.36s; }
+.hero-inner > .hero-sub { animation-delay: 0.52s; }
+.hero-inner > .hero-actions { animation-delay: 0.66s; }
+.hero-inner > .hero-title { animation: none; }
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 26px; filter: blur(6px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+/* Scroll reveal: main.js adds .reveal, then .in once the element is on screen.
+   An animation (not a transition) so it never fights the cards' hover transitions. */
+.reveal { opacity: 0; }
+.reveal.in { animation: rise 0.9s var(--ease) var(--d, 0ms) both; }
+
+/* Touch screens: no hover, so the card or topic nearest the middle of the
+   screen takes the hover look (main.js adds .is-focus) */
+@media (hover: none) {
+  .blog-card.is-focus .cover-ring { animation: ring-pulse 1.6s var(--ease); }
+}
+
+@keyframes ring-pulse {
+  from { scale: 0.85; opacity: 0.4; }
+  to { scale: 1; opacity: 1; }
 }
