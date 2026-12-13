@@ -23,7 +23,7 @@ document.querySelectorAll('[data-prefill]').forEach((link) => {
 });
 
 const COUNTRIES = [
-  'Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States',
+  'United States', 'Canada', 'United Kingdom', 'Australia', 'United Arab Emirates',
   '---',
   'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda', 'Argentina',
   'Armenia', 'Australia', 'Austria', 'Azerbaijan', 'Bahamas', 'Bahrain', 'Bangladesh',
@@ -218,7 +218,7 @@ function updateReveal() {
   revealWords.forEach((w, i) => w.classList.toggle('on', i < lit));
 }
 
-/* ---------- Principles: highlight the item nearest the viewport centre ---------- */
+/* ---------- Principles: highlight the item nearest the viewport center ---------- */
 const principles = [...document.querySelectorAll('.principle')];
 const principleIndex = document.getElementById('principle-index');
 
@@ -254,7 +254,7 @@ onScroll();
 const typingEl = document.getElementById('typing-text');
 if (typingEl) {
   const prompts = [
-    'summarise overdue invoices by customer',
+    'summarize overdue invoices by customer',
     'find the refund policy for enterprise plans',
     'draft a reply to support ticket #4821',
   ];
@@ -279,7 +279,7 @@ if (typingEl) {
 
 /* ---------- Scroll reveal: fade sections and cards up as they arrive ---------- */
 const REVEAL_SELECTORS = [
-  '.strip-label', '.sec-head', '.sub-head', '.card', '.center-cta',
+  '.strip-label', '.sec-head', '.sub-head', '.card', '.engage-includes', '.center-cta',
   '.news-aside', '.news-body', '.news-visual',
   '.about-visual', '.about-copy', '.principles-intro', '.faq-intro', '.faq-item',
   '.topic-index li', '.blog-card', '.contact-copy', '.contact-form', '.ribbons svg',
@@ -328,7 +328,7 @@ function watchFocus(root) {
 if (touchOnly && 'IntersectionObserver' in window) {
   const topicIndex = document.querySelector('.topic-index');
   // A thin band across the middle of the screen: whatever crosses it is "hovered".
-  // Of everything inside the band, only the one closest to the centre lights up.
+  // Of everything inside the band, only the one closest to the center lights up.
   const inBand = new Set();
   focusObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => (entry.isIntersecting ? inBand.add(entry.target) : inBand.delete(entry.target)));

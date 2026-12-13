@@ -37,9 +37,9 @@ public class SeoController {
             > Shariq Tech is the independent practice of Shariq, a software engineer \
             and AWS Certified Developer – Associate. Shariq builds Java and Spring Boot backends and complex \
             enterprise systems, adds enterprise AI features, \
-            designs and tunes databases, builds native iOS and Android apps, runs them on Kubernetes (including Amazon EKS) and AWS, reviews and modernises \
-            existing systems, and adds Apple Pay to websites, online stores and iOS apps for \
-            businesses in Pakistan.
+            designs and tunes databases, builds native iOS and Android apps, runs them on Kubernetes (including Amazon EKS) and AWS, reviews and modernizes \
+            existing systems, and adds Apple Pay and Google Pay to websites, online stores and apps. \
+            Shariq Tech works remotely with startups and enterprises in the United States.
 
             ## Services
 
@@ -50,8 +50,16 @@ public class SeoController {
             - Enterprise and complex systems: microservices and event-driven systems on Kafka, integrations with ERPs, payment gateways and third-party APIs, and multi-tenant platforms with security and audit trails.
             - Enterprise AI: AI features inside existing systems, such as document search and assistants (RAG) and agents that call internal APIs, with guardrails, evaluation and cost limits.
             - Cloud and Kubernetes: Docker images, Kubernetes and Amazon EKS deployments, Helm charts and CI/CD pipelines.
-            - Architecture and consulting: system design reviews, legacy modernisation, and dependency and security remediation.
-            - Apple Pay integration in Pakistan: Apple Pay for Shopify, WooCommerce and custom websites through a local payment gateway (including domain verification), inside iOS apps, and through payment links and QR codes.
+            - Architecture and consulting: system design reviews, legacy modernization, and dependency and security remediation.
+            - Apple Pay and Google Pay integration: wallet checkout for Shopify, WooCommerce and custom websites through Stripe, Braintree, Square or Adyen (including domain verification), inside iOS and Android apps, and through payment links and QR codes.
+            - MVP development: a working first version of a product (backend, database and iOS or Android app) deployed on AWS and built to grow.
+
+            ## Working together
+
+            - Discovery sprint (1-2 weeks): a written plan, a technical design and a fixed quote for the build.
+            - Fixed-scope build (typically 6-16 weeks): an MVP, service, mobile app or migration for an agreed scope and price, with a demo every week.
+            - Fractional engineer (monthly): ongoing senior backend, mobile and cloud help without a full-time hire.
+            - Every engagement: the client owns all code and IP, NDA on request, weekly demo and written update, calls in US business hours, code in the client's GitHub and AWS account, documented handover.
 
             ## How to get in touch
 

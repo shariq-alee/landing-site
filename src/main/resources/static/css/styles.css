@@ -1105,6 +1105,81 @@ a { color: inherit; text-decoration: none; }
 .principle.active { opacity: 1; transform: translateX(8px); }
 .principle.active p { max-height: 6em; margin-top: 12px; }
 
+/* ---------- Working together ---------- */
+.engage { padding: 120px 0 40px; }
+.engage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.engage-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.engage-card h3 { margin: 18px 0 10px; font-size: 1.45rem; font-weight: 500; letter-spacing: -0.02em; }
+.engage-card p { margin: 0; color: var(--color-text-muted); }
+.engage-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-faint) !important;
+}
+.engage-label span { color: var(--color-primary-soft); }
+.engage-for {
+  margin-top: auto !important;
+  padding-top: 22px;
+  font-size: 0.85rem;
+  color: var(--color-text) !important;
+}
+.engage-card-hot {
+  border-color: rgba(169, 184, 255, 0.35);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(79, 107, 255, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+.engage-includes {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border);
+}
+.engage-includes h3 { margin: 0; font-size: 1.15rem; font-weight: 500; }
+.engage-includes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 28px;
+}
+.engage-includes li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+.engage-includes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 14px;
+  height: 8px;
+  border-left: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  transform: rotate(-45deg);
+}
+@media (max-width: 900px) {
+  .engage-grid, .engage-includes, .engage-includes ul { grid-template-columns: 1fr; }
+  .engage { padding-top: 80px; }
+}
+
 /* ---------- Ribbons ---------- */
 .ribbons { padding: 20px 0 60px; overflow: hidden; }
 .ribbons svg { display: block; width: 100%; height: clamp(250px, 30vw, 420px); }
