@@ -520,10 +520,11 @@ a { color: inherit; text-decoration: none; }
   gap: 16px;
 }
 
-.bento-api, .bento-cloud { grid-column: span 2; }
-.bento-arch, .bento-cert, .bento-ai { grid-column: span 2; }
-.bento-ios {
-  grid-column: span 2;
+/* Row 1: backend, iOS, Android. Row 2: databases, cloud, architecture.
+   Row 3: AWS and AI side by side. Every row is split evenly. */
+.bento-api, .bento-cloud, .bento-ios, .bento-android, .bento-db, .bento-arch { grid-column: span 2; }
+.bento-cert, .bento-ai { grid-column: span 3; }
+.bento-ios, .bento-android {
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -531,7 +532,7 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   position: relative;
 }
-.bento-ios::after {
+.bento-ios::after, .bento-android::after {
   content: '';
   position: absolute;
   left: 0;
@@ -540,23 +541,6 @@ a { color: inherit; text-decoration: none; }
   height: 45%;
   background: radial-gradient(60% 80% at 50% 100%, rgba(79, 107, 255, 0.4), transparent 70%);
   pointer-events: none;
-}
-.bento-ios .card-text p { max-width: 440px; }
-.ios-points {
-  list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.ios-points li {
-  padding: 6px 12px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
 }
 .viz-phone {
   position: relative;
@@ -579,7 +563,37 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 30px 80px -20px rgba(79, 107, 255, 0.5);
   transition: transform 0.6s var(--ease);
 }
-.bento-ios:hover .phone, .bento-ios.is-focus .phone { transform: translateY(-8px); }
+.bento-ios:hover .phone, .bento-ios.is-focus .phone,
+.bento-android:hover .phone, .bento-android.is-focus .phone { transform: translateY(-8px); }
+
+/* Android: squarer corners, a punch-hole camera, a FAB and a bottom bar */
+.phone-android { border-radius: 30px; }
+.phone-android .phone-screen { border-radius: 22px; position: relative; padding-top: 40px; }
+.phone-cam {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.06);
+  z-index: 2;
+}
+.ph-fab {
+  position: absolute;
+  right: 16px;
+  bottom: 124px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 1.2rem;
+  color: #0a0c14;
+  background: var(--color-accent);
+}
 .phone-island {
   position: absolute;
   top: 18px;
@@ -651,8 +665,11 @@ a { color: inherit; text-decoration: none; }
 }
 @keyframes toast-float { 50% { transform: translate(-50%, -6px); } }
 
-.bento-api, .bento-cloud { display: flex; flex-direction: column; gap: 28px; min-height: 380px; }
-.bento-api::after, .bento-cloud::after, .bento-cert::after {
+.bento-api, .bento-cloud, .bento-db, .bento-arch { display: flex; flex-direction: column; gap: 28px; min-height: 380px; }
+/* Architecture sits in the text-first row, so its diagram moves below the text */
+.bento-arch { gap: 0; }
+.bento-arch .viz { order: 2; margin: auto 0 0; padding-top: 24px; }
+.bento-api::after, .bento-cloud::after, .bento-db::after, .bento-cert::after {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
@@ -665,12 +682,46 @@ a { color: inherit; text-decoration: none; }
 .bento-cert::after { height: 100%; opacity: 0.4; background: radial-gradient(55% 45% at 50% 38%, rgba(79, 107, 255, 0.55), transparent 70%); }
 
 .card > * { position: relative; z-index: 1; }
-.bento-arch .viz, .bento-cert .viz, .bento-ai .viz { margin-bottom: 26px; }
+.bento-cert .viz, .bento-ai .viz { margin-bottom: 26px; }
 
 .viz { font-family: var(--font-mono); font-size: 0.74rem; }
 
 .viz-dots { display: inline-flex; gap: 5px; margin-right: 8px; }
 .viz-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+
+/* Database query panel */
+.viz-db {
+  margin-top: auto;
+  background: rgba(8, 10, 18, 0.85);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 14px;
+  box-shadow: 0 0 0 6px rgba(79, 107, 255, 0.06), 0 30px 60px -30px rgba(79, 107, 255, 0.8);
+  overflow: hidden;
+}
+.db-query { margin: 0; padding: 12px 14px 8px; color: var(--color-text); line-height: 1.5; }
+.db-query .c-kw { color: var(--color-primary-soft); }
+.viz-db ul { list-style: none; margin: 0; padding: 0 6px 6px; }
+.viz-db li {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 8px;
+  border-radius: 8px;
+  color: var(--color-text-muted);
+  animation: row-ping 6s var(--ease) infinite;
+}
+.viz-db li:nth-child(2) { animation-delay: 2s; }
+.viz-db li:nth-child(3) { animation-delay: 4s; }
+.viz-db li b { font-weight: 500; color: var(--color-text); }
+.db-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 9px 14px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-faint);
+}
+.db-fast { color: #7ee2a8; }
 
 /* Endpoint list */
 .viz-endpoints {
@@ -1665,9 +1716,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 900px) {
-  .bento-api, .bento-cloud { grid-column: span 6; }
-  .bento-arch, .bento-cert, .bento-ai { grid-column: span 6; }
-  .bento-ios { grid-column: span 6; }
+  .bento > .card { grid-column: span 6; }
   .about-inner, .principles-inner, .contact-card, .faq-inner { grid-template-columns: 1fr; gap: 40px; }
   .faq-intro { position: static; }
   .principles-intro { position: static; }
