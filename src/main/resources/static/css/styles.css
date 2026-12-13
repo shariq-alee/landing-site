@@ -32,6 +32,11 @@
 
 html { scroll-behavior: smooth; }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -341,7 +346,14 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 560px) {
   .hide-sm { display: none; }
-  .announce-pill { font-size: 0.76rem; white-space: nowrap; }
+  .btn { white-space: normal; text-align: center; justify-content: center; }
+  .apple-pay-panel .btn, .contact-form .btn { width: 100%; }
+  .container { padding: 0 18px; }
+  .apple-pay-panel, .contact-card { padding: 28px 20px; border-radius: 22px; }
+  .card { padding: 22px; }
+  .faq-item summary { font-size: 1.02rem; }
+  .announce-pill { font-size: 0.76rem; max-width: 100%; text-align: left; border-radius: 18px; }
+  .viz-endpoints li { gap: 8px; }
 }
 
 @keyframes float {
@@ -590,6 +602,7 @@ a { color: inherit; text-decoration: none; }
   color: #fff;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04));
   border: 1px solid rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: 0 10px 40px rgba(79, 107, 255, 0.5);
 }
@@ -666,6 +679,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 14px;
   background: rgba(10, 12, 22, 0.82);
   border: 1px solid rgba(169, 184, 255, 0.28);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
   overflow: hidden;
@@ -965,6 +979,7 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: 0 12px 36px -6px rgba(var(--hue), 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   transition: transform 0.5s var(--ease);
 }
@@ -1433,14 +1448,14 @@ a { color: inherit; text-decoration: none; }
 
 .footer-top p { margin: 0; }
 
-.footer-links { display: flex; gap: 22px; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
 .footer-links a:hover { color: var(--color-text); }
 
 .wordmark {
   margin: 0 !important;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(3.6rem, 15vw, 13rem);
+  font-size: min(14.5vw, 13rem);
   line-height: 0.82;
   letter-spacing: -0.06em;
   text-align: center;
@@ -1522,6 +1537,7 @@ a { color: inherit; text-decoration: none; }
 
 .glimmora-page .site-header {
   background: rgba(14, 10, 32, 0.82);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--g-line);
 }
@@ -1818,6 +1834,9 @@ section[id] { scroll-margin-top: 80px; }
   overflow: hidden;
 }
 
+.apple-pay-panel > *, .apple-pay-grid > *, .bento > *, .about-inner > *, .faq-inner > *,
+.contact-card > *, .principles-inner > *, .form-grid > * { min-width: 0; }
+
 .apple-pay-intro h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .apple-pay-intro .section-sub { margin: 0 0 32px; }
 
@@ -1853,6 +1872,7 @@ section[id] { scroll-margin-top: 80px; }
   border-radius: 22px;
   background: rgba(10, 12, 22, 0.85);
   border: 1px solid rgba(169, 184, 255, 0.3);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: 0 0 0 6px rgba(79, 107, 255, 0.08), 0 40px 80px -30px rgba(79, 107, 255, 0.8);
   font-size: 0.88rem;
@@ -1942,3 +1962,7 @@ section[id] { scroll-margin-top: 80px; }
 }
 
 .policy-page { padding-top: 8px; }
+
+@media (max-width: 400px) {
+  .viz-endpoints li:nth-child(3) { display: none; }
+}
