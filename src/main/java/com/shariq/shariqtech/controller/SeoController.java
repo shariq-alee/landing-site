@@ -1,0 +1,141 @@
+package com.shariq.shariqtech.controller;
+
+import com.shariq.shariqtech.model.BlogPost;
+import com.shariq.shariqtech.service.BlogService;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.HtmlUtils;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+/**
+ * Files for search engines and AI assistants, built from the same blog data the
+ * site uses, so a new article in data/blogs.json appears here without any edits.
+ *
+ * <p>The article pages render in the browser, and many AI crawlers don't run
+ * JavaScript. /llms.txt (a summary with links) and /llms-full.txt (every article
+ * as plain text) give them the content directly.
+ */
+@RestController
+public class SeoController {
+
+    static final String SITE = "https://shariq.tech";
+
+    private static final MediaType TEXT = new MediaType(MediaType.TEXT_PLAIN, StandardCharsets.UTF_8);
+    private static final MediaType XML = new MediaType(MediaType.APPLICATION_XML, StandardCharsets.UTF_8);
+
+    private static final List<String> TOPIC_PATHS = List.of(
+            "/enterprise-ai", "/aws", "/java", "/kubernetes", "/docker",
+            "/databases", "/messaging", "/package-management");
+
+    private static final String ABOUT = """
+            # Shariq Tech
+
+            > Shariq Tech is the independent practice of Shariq, a backend and cloud engineer \
+            and AWS Certified Developer – Associate. Shariq builds Java and Spring Boot APIs, \
+            runs them on Kubernetes (including Amazon EKS) and AWS, reviews and modernises \
+            existing systems, and adds Apple Pay to websites, online stores and iOS apps for \
+            businesses in Pakistan.
+
+            ## Services
+
+            - Backend and API development: REST and reactive APIs in Java and Spring Boot, with clear domain boundaries and test coverage.
+            - Cloud and Kubernetes: Docker images, Kubernetes and Amazon EKS deployments, Helm charts and CI/CD pipelines.
+            - Architecture and consulting: system design reviews, legacy modernisation, and dependency and security remediation.
+            - Apple Pay integration in Pakistan: Apple Pay for Shopify, WooCommerce and custom websites through a local payment gateway (including domain verification), inside iOS apps, and through payment links and QR codes.
+            - AI-assisted development: GitHub Copilot, Claude Code and GitLab Duo for refactors, tests and code review, with every change checked by hand.
+
+            ## How to get in touch
+
+            Use the contact form at https://shariq.tech/#contact. Shariq reads every message and replies within a couple of days; the first discovery call is free.
+
+            """;
+
+    private final BlogService blogService;
+
+    public SeoController(BlogService blogService) {
+        this.blogService = blogService;
+    }
+
+    @GetMapping("/robots.txt")
+    public ResponseEntity<String> robots() {
+        String body = """
+                User-agent: *
+                Allow: /
+                Disallow: /api/
+
+                Sitemap: %s/sitemap.xml
+                """.formatted(SITE);
+        return ResponseEntity.ok().contentType(TEXT).body(body);
+    }
+
+    @GetMapping("/sitemap.xml")
+    public ResponseEntity<String> sitemap() {
+        StringBuilder xml = new StringBuilder("""
+                <?xml version="1.0" encoding="UTF-8"?>
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                """);
+        String latest = blogService.findAll().isEmpty() ? null
+                : blogService.findAll().get(0).publishedAt().toString();
+        url(xml, SITE + "/", latest);
+        url(xml, SITE + "/blog.html", latest);
+        TOPIC_PATHS.forEach(path -> url(xml, SITE + path, null));
+        for (BlogPost post : blogService.findAll()) {
+            url(xml, postUrl(post), post.publishedAt().toString());
+        }
+        url(xml, SITE + "/glimmora.html", null);
+        url(xml, SITE + "/privacy.html", null);
+        xml.append("</urlset>\n");
+        return ResponseEntity.ok().contentType(XML).body(xml.toString());
+    }
+
+    @GetMapping("/llms.txt")
+    public ResponseEntity<String> llms() {
+        StringBuilder text = new StringBuilder(ABOUT).append("## Articles\n\n");
+        for (BlogPost post : blogService.findAll()) {
+            text.append("- [").append(post.title()).append("](").append(postUrl(post)).append("): ")
+                    .append(post.excerpt()).append('\n');
+        }
+        text.append("\n## Optional\n\n- [All articles as plain text](").append(SITE).append("/llms-full.txt)\n");
+        return ResponseEntity.ok().contentType(TEXT).body(text.toString());
+    }
+
+    @GetMapping("/llms-full.txt")
+    public ResponseEntity<String> llmsFull() {
+        StringBuilder text = new StringBuilder(ABOUT);
+        for (BlogPost post : blogService.findAll()) {
+            text.append("---\n\n# ").append(post.title()).append("\n\n")
+                    .append("URL: ").append(postUrl(post)).append('\n')
+                    .append("Author: ").append(post.author()).append(" · Published: ").append(post.publishedAt())
+                    .append(" · Tags: ").append(String.join(", ", post.tags())).append("\n\n")
+                    .append(toPlainText(post.content())).append("\n\n");
+        }
+        return ResponseEntity.ok().contentType(TEXT).body(text.toString());
+    }
+
+    static String postUrl(BlogPost post) {
+        return SITE + "/post.html?slug=" + post.slug();
+    }
+
+    private static void url(StringBuilder xml, String loc, String lastmod) {
+        xml.append("  <url><loc>").append(HtmlUtils.htmlEscape(loc)).append("</loc>");
+        if (lastmod != null) {
+            xml.append("<lastmod>").append(lastmod).append("</lastmod>");
+        }
+        xml.append("</url>\n");
+    }
+
+    /** Turns article HTML into readable text: headings and paragraphs on their own lines. */
+    static String toPlainText(String html) {
+        String text = html
+                .replaceAll("(?i)<h([1-6])[^>]*>", "\n## ")
+                .replaceAll("(?i)<li[^>]*>", "\n- ")
+                .replaceAll("(?i)</(p|h[1-6]|blockquote|pre|ul|ol)>", "\n")
+                .replaceAll("(?i)<br\\s*/?>", "\n")
+                .replaceAll("<[^>]+>", "");
+        return HtmlUtils.htmlUnescape(text).replaceAll("\n{3,}", "\n\n").strip();
+    }
+}

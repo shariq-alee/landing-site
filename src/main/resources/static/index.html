@@ -3,12 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shariq Tech — Backend &amp; Cloud Engineer</title>
-<meta name="description" content="Software developer building backend systems in Java, Spring Boot and Kubernetes, with a focus on cloud-native architecture.">
-<meta property="og:title" content="Shariq Tech — Backend &amp; Cloud Engineer">
-<meta property="og:description" content="Java and Spring Boot services, Kubernetes infrastructure, and the architecture decisions behind them.">
+<title>Shariq Tech | Java, Spring Boot &amp; Cloud Engineer · Apple Pay Integration in Pakistan</title>
+<meta name="description" content="I'm Shariq, a backend and cloud engineer. I build Java and Spring Boot APIs, run them on Kubernetes and AWS, and add Apple Pay to websites, stores and apps for businesses in Pakistan.">
+<link rel="canonical" href="https://shariq.tech/">
+<meta name="author" content="Shariq">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="PK">
+<meta name="geo.placename" content="Pakistan">
+<meta property="og:site_name" content="Shariq Tech">
+<meta property="og:title" content="Shariq Tech | Backend &amp; Cloud Engineering">
+<meta property="og:description" content="Java and Spring Boot APIs, Kubernetes and AWS infrastructure, and Apple Pay integration for businesses in Pakistan.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://shariq.tech">
+<meta property="og:url" content="https://shariq.tech/">
+<meta property="og:locale" content="en_PK">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Shariq Tech | Backend &amp; Cloud Engineering">
+<meta name="twitter:description" content="Java and Spring Boot APIs, Kubernetes and AWS infrastructure, and Apple Pay integration for businesses in Pakistan.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://shariq.tech/#business",
+      "name": "Shariq Tech",
+      "url": "https://shariq.tech/",
+      "description": "Backend and cloud engineering: Java and Spring Boot APIs, Kubernetes and AWS infrastructure, architecture reviews, and Apple Pay integration for websites, online stores and iOS apps.",
+      "founder": { "@id": "https://shariq.tech/#shariq" },
+      "areaServed": [{ "@type": "Country", "name": "Pakistan" }],
+      "knowsAbout": ["Java", "Spring Boot", "REST APIs", "Kubernetes", "Amazon EKS", "Helm", "Docker", "AWS", "PostgreSQL", "Kafka", "CI/CD", "Apple Pay integration"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Backend and API development", "description": "Java and Spring Boot REST and reactive APIs with clear domain boundaries and solid test coverage." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud and Kubernetes", "description": "Containerised deployments on Kubernetes and Amazon EKS, Helm charts and CI/CD pipelines." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Architecture and consulting", "description": "System design reviews, legacy modernisation, and dependency and security remediation." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Apple Pay integration in Pakistan", "description": "Apple Pay for websites, Shopify and WooCommerce stores, iOS apps, payment links and QR checkouts." } }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://shariq.tech/#shariq",
+      "name": "Shariq",
+      "jobTitle": "Backend and Cloud Engineer",
+      "url": "https://shariq.tech/",
+      "worksFor": { "@id": "https://shariq.tech/#business" },
+      "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "AWS Certified Developer – Associate", "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services" } },
+      "knowsAbout": ["Java", "Spring Boot", "Kubernetes", "AWS", "Cloud-native architecture"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://shariq.tech/#website",
+      "url": "https://shariq.tech/",
+      "name": "Shariq Tech",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://shariq.tech/#business" }
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#06070b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,68 +90,28 @@
 </header>
 
 <main>
-  <!-- Hero: a centred line with floating tech tiles around it and a glow underneath -->
+  <!-- Hero: one message, one action, one light source -->
   <section class="hero" id="top">
-    <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
-
-    <div class="hero-tiles" aria-hidden="true">
-      <div class="tile tile-a" data-depth="0.6">
-        <span class="tile-label">GET /api/orders</span>
-        <span class="tile-status ok">200 · 12ms</span>
-      </div>
-      <div class="tile tile-b" data-depth="1.1">
-        <span class="dot dot-live"></span> orders-7f9c · Running
-      </div>
-      <div class="tile tile-c tile-code" data-depth="0.8">
-        <span class="c-key">@Transactional</span><br>
-        <span class="c-type">Order</span> place(<span class="c-type">Cart</span> cart)
-      </div>
-      <div class="tile tile-d" data-depth="1.4">
-        <span class="tile-kicker">helm upgrade</span>
-        <span>revision 42 deployed</span>
-      </div>
-      <div class="tile tile-e" data-depth="0.9">
-        <span class="tile-kicker">topic</span>
-        <span>payments.events · 3 partitions</span>
-      </div>
-      <div class="tile tile-f" data-depth="1.2">
-        <span class="tile-kicker">p99 latency</span>
-        <svg class="spark" viewBox="0 0 80 22"><polyline points="0,16 10,14 20,15 30,9 40,11 50,6 60,8 70,4 80,5"/></svg>
-      </div>
-      <div class="tile tile-g" data-depth="0.7">
-        <span class="tile-kicker">SELECT</span>
-        <span>idx_orders_customer · 0.4ms</span>
-      </div>
-    </div>
+    <div class="hero-horizon" aria-hidden="true"></div>
 
     <div class="container hero-inner">
       <a href="#apple-pay" class="announce-pill">
         <span class="announce-tag">New</span>
-        Apple Pay integration for Pakistani businesses <span aria-hidden="true">&rarr;</span>
+        <span>Apple Pay <span class="hide-sm">is here </span>for Pakistani businesses</span> <span aria-hidden="true">&rarr;</span>
       </a>
-      <span class="eyebrow">Backend &amp; Cloud Engineer</span>
       <h1 class="hero-title">
-        <span class="line">Backend and cloud</span>
-        <span class="line">engineering <span class="hero-chip" aria-hidden="true"><span></span></span> <span class="muted">that scales</span></span>
+        <span class="line">Backends that</span>
+        <span class="line hero-title-lit">stay up.</span>
       </h1>
       <p class="hero-sub">
-        Java and Spring Boot services, Kubernetes infrastructure, and the architecture
-        decisions behind them. I'm a software developer building data-intensive systems.
+        I'm Shariq. I build Java and Spring Boot systems, run them on Kubernetes and AWS,
+        and make sure they keep working long after launch day.
       </p>
       <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Start a conversation <span aria-hidden="true">&rarr;</span></a>
-        <a href="#services" class="btn btn-ghost">What I do</a>
+        <a href="#contact" class="btn btn-primary btn-lg">Book a discovery call <span aria-hidden="true">&rarr;</span></a>
+        <a href="#services" class="link-quiet">See what I do</a>
       </div>
-    </div>
-
-    <div class="container">
-      <ul class="hero-stats">
-        <li><strong>AWS</strong><span>Certified Developer</span></li>
-        <li><strong>Java</strong><span>&amp; Spring Boot</span></li>
-        <li><strong>K8s</strong><span>EKS &amp; Helm</span></li>
-        <li><strong id="stat-articles">&mdash;</strong><span>Articles published</span></li>
-      </ul>
     </div>
   </section>
 
@@ -121,9 +136,9 @@
   <section class="statement">
     <div class="container">
       <p class="reveal-text" data-reveal>
-        I build systems that are boring in the best sense: predictable, observable,
-        and straightforward for whoever picks them up next. Integration layers, federated
-        queries, and infrastructure that has to stay up.
+        Good software should be a little boring. It does what it says, tells you when
+        something is wrong, and doesn't scare the next developer who opens it. That's
+        what I aim for on every project, from a single API to a whole platform.
       </p>
     </div>
   </section>
@@ -133,15 +148,15 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">What I do</span>
-        <h2>Services, end to end</h2>
-        <p class="section-sub">From the first endpoint to the cluster it runs on, and the decisions that are expensive to reverse later.</p>
+        <h2>Backend, cloud and payments, under one roof</h2>
+        <p class="section-sub">I can write the API, deploy it, keep it running, and help you make the decisions that are hard to undo later.</p>
       </div>
 
       <div class="bento">
         <article class="card bento-api">
           <div class="card-text">
             <h3>Backend &amp; API development</h3>
-            <p>Java and Spring Boot services built to stay maintainable: REST and reactive APIs, clear domain boundaries, and test coverage that lets you change things later without breaking them.</p>
+            <p>REST and reactive APIs in Java and Spring Boot, split along clear lines and covered by tests, so adding a feature next year doesn't break the ones you already have.</p>
           </div>
           <div class="viz viz-endpoints" aria-hidden="true">
             <div class="viz-head"><span class="viz-dots"><i></i><i></i><i></i></span> api / v1</div>
@@ -157,7 +172,7 @@
         <article class="card bento-cloud">
           <div class="card-text">
             <h3>Cloud &amp; Kubernetes</h3>
-            <p>Containerised deployments on Kubernetes and EKS, Helm charts, and CI/CD pipelines, from a first working deployment to infrastructure that scales without surprises.</p>
+            <p>Docker images, Kubernetes and Amazon EKS, Helm charts and CI/CD pipelines. I take you from a first deployment to infrastructure that grows without surprises.</p>
           </div>
           <div class="viz viz-chips" aria-hidden="true">
             <div class="chip-row r1"><span>Deployment</span><span>Service</span><span>Ingress</span><span>ConfigMap</span><span>HPA</span></div>
@@ -177,7 +192,7 @@
             </svg>
           </div>
           <h3>Architecture &amp; consulting</h3>
-          <p>System design reviews, modernising legacy services, dependency and security remediation, and a second opinion before you commit.</p>
+          <p>Design reviews, updating legacy services, fixing outdated or vulnerable dependencies, and an honest second opinion before you commit.</p>
         </article>
 
         <article class="card bento-cert">
@@ -186,7 +201,7 @@
             <div class="badge-core">AWS</div>
           </div>
           <h3>AWS Certified Developer</h3>
-          <p>Associate-level certification from Amazon Web Services, applied to services running in production.</p>
+          <p>Certified by Amazon Web Services at Associate level, and I use what it covers on live systems every day.</p>
         </article>
 
         <article class="card bento-ai">
@@ -195,7 +210,7 @@
             <div class="ai-tools"><span>GitHub Copilot</span><span>Claude Code</span><span>GitLab Duo</span></div>
           </div>
           <h3>AI-assisted development</h3>
-          <p>In-editor pair programming, agentic multi-file refactors, and merge-request review built into CI/CD pipelines.</p>
+          <p>I use AI tools where they genuinely help, for refactors, tests and code review, and I check everything they produce.</p>
         </article>
       </div>
 
@@ -211,9 +226,9 @@
           <span class="eyebrow eyebrow-accent">Now live in Pakistan</span>
           <h2>Apple Pay integration <span class="muted">services</span></h2>
           <p class="section-sub">
-            Apple Pay is now available in Pakistan. I add it to your website, online store
-            or iOS app, so iPhone customers can pay in one tap with Face ID instead of
-            typing in card details or choosing cash on delivery.
+            Apple Pay now works in Pakistan. I'll add it to your website, online store or
+            iOS app, so iPhone customers can pay in one tap with Face ID. No typing card
+            numbers, and fewer cash-on-delivery orders.
           </p>
 
           <ol class="apple-pay-steps">
@@ -323,13 +338,15 @@ orders-7f9c-p8sn   <span class="c-ok">1/1  Running</span></pre>
         <span class="eyebrow">About</span>
         <h2>Engineering for the <span class="muted">next person</span> who opens the code</h2>
         <p>
-          I'm a software developer focused on Java and Spring Boot, and on cloud-native
-          systems. I build data-intensive services: integration layers, federated
-          queries, and infrastructure that has to stay up.
+          I'm a software developer who works mostly in Java and Spring Boot, and on the
+          cloud infrastructure underneath. A lot of my work is data-heavy: services that
+          connect other systems, queries that pull from several sources, and platforms
+          that can't afford to go down.
         </p>
         <p>
-          I care about systems that are predictable, observable, and straightforward
-          to hand over. If that's the kind of problem you have, I'd like to hear about it.
+          I care about the person who has to maintain the code after me, which is often
+          your own team. If that sounds like the kind of help you need, I'd like to hear
+          about your project.
         </p>
         <a href="#contact" class="btn btn-primary">Start a conversation</a>
       </div>
@@ -409,6 +426,39 @@ orders-7f9c-p8sn   <span class="c-ok">1/1  Running</span></pre>
     </div>
   </section>
 
+  <!-- FAQ: short, direct answers people (and AI search) can quote -->
+  <section class="faq" id="faq">
+    <div class="container faq-inner">
+      <div class="faq-intro">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions people <span class="muted">usually ask</span></h2>
+        <p class="section-sub">Not covered here? Ask me directly through the form below.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What kind of work does Shariq Tech do?</summary>
+          <p>Backend and cloud engineering. I build Java and Spring Boot APIs, deploy them on Kubernetes and AWS, review system designs, modernise older services, and add Apple Pay to websites, online stores and iOS apps.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can you add Apple Pay to my Shopify or WooCommerce store in Pakistan?</summary>
+          <p>Yes. I set up the Apple Pay button at checkout through your local payment gateway and handle domain verification for you. Custom websites and iOS apps work too, and so do payment links and QR codes for invoices, fees and bookings.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you only work on new projects?</summary>
+          <p>No. A lot of useful work is on systems that already exist: reviewing a design, untangling a legacy service, upgrading outdated or vulnerable dependencies, or getting an app running reliably on Kubernetes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which technologies do you use?</summary>
+          <p>Mainly Java, Spring Boot, PostgreSQL, Kafka, Docker, Kubernetes (including Amazon EKS), Helm and CI/CD pipelines. I'm an AWS Certified Developer – Associate.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens after I fill in the contact form?</summary>
+          <p>I read every message myself and reply within a couple of days. If it looks like a good fit, we set up a short discovery call. The details you share in the form let me look into your business beforehand, so the call is useful from the first minute.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- Blog -->
   <section class="blog-preview" id="blog">
     <div class="container">
@@ -431,25 +481,65 @@ orders-7f9c-p8sn   <span class="c-ok">1/1  Running</span></pre>
       <div class="contact-card">
         <div class="contact-copy">
           <span class="eyebrow">Contact</span>
-          <h2>Get in touch</h2>
+          <h2>Let's talk about your project</h2>
           <p class="contact-sub">
-            Tell me a bit about the project or the problem. I read every message and reply
-            within a couple of days.
+            A few details about you and your company help me prepare before our discovery
+            call, so we can skip the basics and get straight to the useful part.
           </p>
+          <ul class="contact-points">
+            <li>I reply within a couple of days</li>
+            <li>The first call is free, with no obligation</li>
+            <li>Your details are only used to reply to you</li>
+          </ul>
         </div>
         <form id="contact-form" class="contact-form" novalidate>
-          <div class="form-row">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required maxlength="100" autocomplete="name">
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="firstName">First name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="firstName" name="firstName" required maxlength="60" autocomplete="given-name">
+            </div>
+            <div class="form-row">
+              <label for="lastName">Last name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="lastName" name="lastName" required maxlength="60" autocomplete="family-name">
+            </div>
+            <div class="form-row">
+              <label for="email">Work email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" required maxlength="150" autocomplete="email">
+            </div>
+            <div class="form-row">
+              <label for="company">Company name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="company" name="company" required maxlength="120" autocomplete="organization">
+            </div>
+            <div class="form-row">
+              <label for="jobTitle">Job title <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="jobTitle" name="jobTitle" required maxlength="100" autocomplete="organization-title">
+            </div>
+            <div class="form-row">
+              <label for="country">Country <span class="req" aria-hidden="true">*</span></label>
+              <div class="select-wrap">
+                <select id="country" name="country" required autocomplete="country-name">
+                  <option value="">Select your country</option>
+                </select>
+              </div>
+            </div>
           </div>
           <div class="form-row">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required maxlength="150" autocomplete="email">
+            <label for="message">What are you working on? <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" required maxlength="2000" placeholder="A few lines about the project, your current setup and your timeline."></textarea>
           </div>
           <div class="form-row">
-            <label for="message">What are you working on?</label>
-            <textarea id="message" name="message" rows="5" required maxlength="2000"></textarea>
+            <span class="label-text" id="attachment-label">Attachment <span class="optional">(optional)</span></span>
+            <label class="file-drop" for="attachment">
+              <input type="file" id="attachment" name="attachment" aria-labelledby="attachment-label"
+                     accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg">
+              <span class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span>
+              <span class="file-text"><b id="file-name">Choose a file</b> or drag it here<br><small>A brief, spec or screenshot. PDF, Word, PowerPoint, Excel, text or image, up to 10 MB.</small></span>
+            </label>
           </div>
+          <label class="consent">
+            <input type="checkbox" id="privacyAccepted" name="privacyAccepted" required>
+            <span>I agree to the <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a> and to being contacted about my enquiry. <span class="req" aria-hidden="true">*</span></span>
+          </label>
           <button type="submit" class="btn btn-primary" id="submit-btn">Send message <span aria-hidden="true">&rarr;</span></button>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -466,14 +556,64 @@ orders-7f9c-p8sn   <span class="c-ok">1/1  Running</span></pre>
         <a href="#services">Services</a>
         <a href="#apple-pay">Apple Pay</a>
         <a href="#principles">How I work</a>
+        <a href="#faq">FAQ</a>
         <a href="/blog.html">Blog</a>
         <a href="#contact">Contact</a>
+        <a href="/privacy.html">Privacy</a>
       </nav>
     </div>
     <p class="wordmark" aria-hidden="true">Shariq<span>{</span>Tech<span>}</span></p>
   </div>
 </footer>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kind of work does Shariq Tech do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Backend and cloud engineering. I build Java and Spring Boot APIs, deploy them on Kubernetes and AWS, review system designs, modernise older services, and add Apple Pay to websites, online stores and iOS apps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you add Apple Pay to my Shopify or WooCommerce store in Pakistan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. I set up the Apple Pay button at checkout through your local payment gateway and handle domain verification for you. Custom websites and iOS apps work too, and so do payment links and QR codes for invoices, fees and bookings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you only work on new projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A lot of useful work is on systems that already exist: reviewing a design, untangling a legacy service, upgrading outdated or vulnerable dependencies, or getting an app running reliably on Kubernetes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which technologies do you use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mainly Java, Spring Boot, PostgreSQL, Kafka, Docker, Kubernetes (including Amazon EKS), Helm and CI/CD pipelines. I'm an AWS Certified Developer – Associate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens after I fill in the contact form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I read every message myself and reply within a couple of days. If it looks like a good fit, we set up a short discovery call. The details you share in the form let me look into your business beforehand, so the call is useful from the first minute."
+      }
+    }
+  ]
+}
+</script>
 <script src="/js/blog.js"></script>
 <script src="/js/main.js"></script>
 </body>

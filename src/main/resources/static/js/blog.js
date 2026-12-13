@@ -1,17 +1,59 @@
-const TAG_PALETTE = [
-  ['#1b2a8f', '#4f6bff'],
-  ['#2a1f7a', '#8a6bff'],
-  ['#0d3b66', '#3fa7ff'],
-  ['#14306b', '#a9b8ff'],
-  ['#3a1c71', '#c46bff'],
-  ['#0f3d4a', '#38d1c9'],
+// Article covers: a custom line icon per topic, drawn in the site's own style
+// (1.5px strokes on a 24px grid) instead of platform emoji, which look
+// different on every device. Icons are matched from the tags, then the title.
+const COVER_ICONS = {
+  api: '<path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5"/><path d="m13.5 5-3 14"/>',
+  observability: '<path d="M3 4v16h18"/><path d="m6.5 14 3.5-4 3 2.5 5-6"/><circle cx="18" cy="6.5" r="1.2"/>',
+  kubernetes: '<path d="m12 3 7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6M19.8 16.5l-5.7-3.3M4.2 16.5l5.7-3.3"/>',
+  container: '<path d="m12 3 8 4.5-8 4.5-8-4.5z"/><path d="M4 7.5v9l8 4.5 8-4.5v-9M12 12v9"/>',
+  database: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>',
+  messaging: '<rect x="3" y="5" width="4" height="14" rx="1"/><rect x="17" y="5" width="4" height="14" rx="1"/><path d="M7 9h8m-2-2 2 2-2 2M17 15H9m2-2-2 2 2 2"/>',
+  cloud: '<path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18.5z"/><path d="M12 11v5m-2.5-2.5L12 16l2.5-2.5"/>',
+  java: '<path d="M5 10h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16M4 21h14"/><path d="M9 3.5c-1 1.2 1 2 0 3.5M12.5 3.5c-1 1.2 1 2 0 3.5"/>',
+  ai: '<path d="M12 3c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M18.5 14.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/>',
+  package: '<path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10M8 5l8 4"/>',
+  security: '<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  article: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+};
+
+const ICON_RULES = [
+  ['observability', /observab|monitor|metric|logging|tracing/],
+  ['api', /\bapi\b|rest|graphql|endpoint/],
+  ['kubernetes', /kubernetes|k8s|helm|eks/],
+  ['container', /docker|container/],
+  ['database', /database|postgres|sql|schema|query/],
+  ['messaging', /messag|kafka|queue|event/],
+  ['ai', /\bai\b|llm|machine learning|genai/],
+  ['security', /security|vulnerab|auth/],
+  ['package', /package|maven|gradle|npm|dependenc/],
+  ['cloud', /aws|cloud|serverless/],
+  ['java', /java|spring|jvm/],
 ];
 
-function gradientFor(seed) {
-  let hash = 0;
-  for (let i = 0; i < seed.length; i++) hash = seed.charCodeAt(i) + ((hash << 5) - hash);
-  const [from, to] = TAG_PALETTE[Math.abs(hash) % TAG_PALETTE.length];
-  return `linear-gradient(135deg, ${from}, ${to})`;
+// Each icon family gets its own hue, all from the site's blue-violet range.
+const ICON_HUE = {
+  api: 'blue', observability: 'cyan', kubernetes: 'indigo', container: 'cyan', database: 'violet',
+  messaging: 'indigo', cloud: 'blue', java: 'violet', ai: 'violet', package: 'blue',
+  security: 'cyan', article: 'blue',
+};
+
+function iconKeyFor(post) {
+  const haystacks = [(post.tags || []).join(' ').toLowerCase(), (post.title || '').toLowerCase()];
+  for (const text of haystacks) {
+    for (const [key, re] of ICON_RULES) if (re.test(text)) return key;
+  }
+  return 'article';
+}
+
+function coverHtml(post, className) {
+  const key = iconKeyFor(post);
+  return `
+    <div class="${className} cover cover-${ICON_HUE[key]}" aria-hidden="true">
+      <span class="cover-ring"></span>
+      <span class="cover-tile">
+        <svg viewBox="0 0 24 24" class="cover-icon">${COVER_ICONS[key]}</svg>
+      </span>
+    </div>`;
 }
 
 function formatDate(dateStr) {
@@ -48,9 +90,7 @@ function blogCard(post) {
   card.href = `/post.html?slug=${encodeURIComponent(post.slug)}`;
 
   card.innerHTML = `
-    <div class="blog-card-cover" style="background:${gradientFor(post.tags[0] || post.slug)}">
-      <span>${post.coverEmoji || '\u{1F4DD}'}</span>
-    </div>
+    ${coverHtml(post, 'blog-card-cover')}
     <div class="blog-card-body">
       <div class="blog-card-tags">${tagPillsHtml(post.tags)}</div>
       <h3>${escapeHtml(post.title)}</h3>
@@ -148,6 +188,38 @@ async function initBlogPage() {
   }
 }
 
+
+// Keeps the description and canonical URL in step with what the page shows,
+// for search engines that render JavaScript.
+function setPageMeta(description, canonicalUrl) {
+  let desc = document.querySelector('meta[name="description"]');
+  if (!desc) {
+    desc = document.createElement('meta');
+    desc.name = 'description';
+    document.head.appendChild(desc);
+  }
+  desc.content = description;
+  const canonical = document.getElementById('canonical');
+  if (canonical) canonical.href = canonicalUrl;
+}
+
+function addArticleSchema(post) {
+  const ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    keywords: post.tags.join(', '),
+    author: { '@type': 'Person', name: post.author, url: 'https://shariq.tech/' },
+    publisher: { '@type': 'Organization', name: 'Shariq Tech', url: 'https://shariq.tech/' },
+    mainEntityOfPage: `https://shariq.tech/post.html?slug=${encodeURIComponent(post.slug)}`,
+  });
+  document.head.appendChild(ld);
+}
+
 async function initPostPage() {
   const container = document.getElementById('article-container');
   if (!container) return;
@@ -167,13 +239,13 @@ async function initPostPage() {
     return;
   }
 
-  document.title = `${post.title} — Shariq Tech`;
+  document.title = `${post.title} | Shariq Tech`;
+  setPageMeta(post.excerpt, `https://shariq.tech/post.html?slug=${encodeURIComponent(post.slug)}`);
+  addArticleSchema(post);
 
   container.innerHTML = `
     <a href="/blog.html" class="link-arrow back-link">&larr; Back to all articles</a>
-    <div class="article-cover" style="background:${gradientFor(post.tags[0] || post.slug)}">
-      <span>${post.coverEmoji || '\u{1F4DD}'}</span>
-    </div>
+    ${coverHtml(post, 'article-cover')}
     <div class="article-tags">${tagPillsHtml(post.tags)}</div>
     <h1 class="article-title">${escapeHtml(post.title)}</h1>
     <div class="article-meta">
@@ -226,7 +298,9 @@ async function initTopicPage() {
     return;
   }
 
-  document.title = `${topic.label} — Shariq Tech`;
+  document.title = `${topic.label} articles | Shariq Tech`;
+  setPageMeta(`Articles on ${topic.label} from Shariq Tech: practical notes on backend and cloud engineering.`,
+    `https://shariq.tech/${topic.slug}`);
   title.textContent = topic.label;
   markActiveTopic(topic.slug);
 
