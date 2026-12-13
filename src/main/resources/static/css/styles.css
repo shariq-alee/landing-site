@@ -522,10 +522,10 @@ a { color: inherit; text-decoration: none; }
   gap: 16px;
 }
 
-/* Row 1: backend, iOS, Android. Row 2: databases, cloud, architecture.
-   Row 3: AWS and AI side by side. Every row is split evenly. */
-.bento-api, .bento-cloud, .bento-ios, .bento-android, .bento-db, .bento-arch { grid-column: span 2; }
-.bento-cert, .bento-ai { grid-column: span 3; }
+/* Three even rows of three. Rows 1 and 2 put text first (backend, iOS,
+   Android; enterprise, databases, cloud); row 3 puts the picture first
+   (enterprise AI, architecture, AWS). */
+.bento > .card { grid-column: span 2; }
 .bento-ios, .bento-android {
   display: flex;
   flex-direction: column;
@@ -667,11 +667,8 @@ a { color: inherit; text-decoration: none; }
 }
 @keyframes toast-float { 50% { transform: translate(-50%, -6px); } }
 
-.bento-api, .bento-cloud, .bento-db, .bento-arch { display: flex; flex-direction: column; gap: 28px; min-height: 380px; }
-/* Architecture sits in the text-first row, so its diagram moves below the text */
-.bento-arch { gap: 0; }
-.bento-arch .viz { order: 2; margin: auto 0 0; padding-top: 24px; }
-.bento-api::after, .bento-cloud::after, .bento-db::after, .bento-cert::after {
+.bento-api, .bento-cloud, .bento-db, .bento-ent { display: flex; flex-direction: column; gap: 28px; min-height: 380px; }
+.bento-api::after, .bento-cloud::after, .bento-db::after, .bento-ent::after, .bento-cert::after {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
@@ -684,12 +681,77 @@ a { color: inherit; text-decoration: none; }
 .bento-cert::after { height: 100%; opacity: 0.4; background: radial-gradient(55% 45% at 50% 38%, rgba(79, 107, 255, 0.55), transparent 70%); }
 
 .card > * { position: relative; z-index: 1; }
-.bento-cert .viz, .bento-ai .viz { margin-bottom: 26px; }
+.bento-arch .viz, .bento-cert .viz, .bento-ai .viz { margin-bottom: 26px; }
 
 .viz { font-family: var(--font-mono); font-size: 0.74rem; }
 
 .viz-dots { display: inline-flex; gap: 5px; margin-right: 8px; }
 .viz-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+
+/* Enterprise event flow: services publish to a Kafka topic, consumers read it */
+.viz-flow {
+  margin-top: auto;
+  display: grid;
+  gap: 14px;
+  padding: 16px 14px;
+  background: rgba(8, 10, 18, 0.85);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 14px;
+  box-shadow: 0 0 0 6px rgba(79, 107, 255, 0.06), 0 30px 60px -30px rgba(79, 107, 255, 0.8);
+}
+.flow-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.flow-row span {
+  position: relative;
+  padding: 8px 4px;
+  text-align: center;
+  border-radius: 8px;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+}
+.flow-row:first-child span::after, .flow-row:last-child span::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 14px;
+  background: rgba(169, 184, 255, 0.35);
+}
+.flow-row:first-child span::after { top: 100%; }
+.flow-row:last-child span::before { bottom: 100%; }
+.flow-bus {
+  position: relative;
+  height: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(79, 107, 255, 0.12), rgba(79, 107, 255, 0.32), rgba(79, 107, 255, 0.12));
+  border: 1px solid rgba(169, 184, 255, 0.35);
+}
+.flow-bus em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  color: var(--color-primary-soft);
+  z-index: 1;
+  text-shadow: 0 0 6px #0a0c18, 0 0 12px #0a0c18;
+}
+.flow-bus i {
+  position: absolute;
+  top: 50%;
+  left: -10px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+  animation: flow-move 4s linear infinite;
+}
+.flow-bus i:nth-of-type(2) { animation-delay: 1.33s; }
+.flow-bus i:nth-of-type(3) { animation-delay: 2.66s; }
+@keyframes flow-move { to { left: calc(100% + 10px); } }
 
 /* Database query panel */
 .viz-db {
@@ -808,7 +870,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Graph */
-.viz-graph svg { width: 100%; height: 130px; }
+.viz-graph svg { width: 100%; height: 150px; }
 .viz-graph .edge {
   fill: none;
   stroke: rgba(169, 184, 255, 0.35);
@@ -822,7 +884,7 @@ a { color: inherit; text-decoration: none; }
 @keyframes dash { to { stroke-dashoffset: -18; } }
 
 /* Certification badge */
-.viz-badge { height: 130px; display: grid; place-items: center; position: relative; }
+.viz-badge { height: 150px; display: grid; place-items: center; position: relative; }
 
 .badge-rays {
   position: absolute;
@@ -856,7 +918,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Typing card */
 .viz-typing {
-  height: 130px;
+  height: 150px;
   display: flex;
   flex-direction: column;
   justify-content: center;

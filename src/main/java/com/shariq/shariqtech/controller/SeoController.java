@@ -35,7 +35,8 @@ public class SeoController {
             # Shariq Tech
 
             > Shariq Tech is the independent practice of Shariq, a software engineer \
-            and AWS Certified Developer – Associate. Shariq builds Java and Spring Boot backends, \
+            and AWS Certified Developer – Associate. Shariq builds Java and Spring Boot backends and complex \
+            enterprise systems, adds enterprise AI features, \
             designs and tunes databases, builds native iOS and Android apps, runs them on Kubernetes (including Amazon EKS) and AWS, reviews and modernises \
             existing systems, and adds Apple Pay to websites, online stores and iOS apps for \
             businesses in Pakistan.
@@ -46,10 +47,11 @@ public class SeoController {
             - iOS app development: native iPhone apps in Swift and SwiftUI, built together with their backend, including sign-in, Apple Pay, push notifications, TestFlight and App Store release.
             - Android app development: native Android apps in Kotlin and Jetpack Compose, built together with their backend, including sign-in, Google Pay, push notifications and Google Play release.
             - Databases: schema design, migrations, indexing, query tuning, backups and replication in PostgreSQL, MySQL, MongoDB and Redis.
+            - Enterprise and complex systems: microservices and event-driven systems on Kafka, integrations with ERPs, payment gateways and third-party APIs, and multi-tenant platforms with security and audit trails.
+            - Enterprise AI: AI features inside existing systems, such as document search and assistants (RAG) and agents that call internal APIs, with guardrails, evaluation and cost limits.
             - Cloud and Kubernetes: Docker images, Kubernetes and Amazon EKS deployments, Helm charts and CI/CD pipelines.
             - Architecture and consulting: system design reviews, legacy modernisation, and dependency and security remediation.
             - Apple Pay integration in Pakistan: Apple Pay for Shopify, WooCommerce and custom websites through a local payment gateway (including domain verification), inside iOS apps, and through payment links and QR codes.
-            - AI-assisted development: GitHub Copilot, Claude Code and GitLab Duo for refactors, tests and code review, with every change checked by hand.
 
             ## How to get in touch
 

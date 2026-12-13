@@ -254,9 +254,9 @@ onScroll();
 const typingEl = document.getElementById('typing-text');
 if (typingEl) {
   const prompts = [
-    'refactor OrderService into domain modules',
-    'write tests for the payment retry logic',
-    'review this merge request for N+1 queries',
+    'summarise overdue invoices by customer',
+    'find the refund policy for enterprise plans',
+    'draft a reply to support ticket #4821',
   ];
   if (reduceMotion) {
     typingEl.textContent = prompts[0];
