@@ -9,17 +9,18 @@
 <meta property="og:description" content="Java and Spring Boot services, Kubernetes infrastructure, and the architecture decisions behind them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shariq.tech">
+<meta name="theme-color" content="#06070b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body>
+<body class="home">
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="#top" class="logo">Shariq Tech</a>
-    <nav class="nav-links">
+    <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"></span>Shariq Tech</a>
+    <nav class="nav-links" aria-label="Topics">
       <a href="/enterprise-ai">Enterprise AI</a>
       <a href="/aws">AWS</a>
       <a href="/java">Java</a>
@@ -34,60 +35,294 @@
 </header>
 
 <main>
+  <!-- Hero: a centred line with floating tech tiles around it and a glow underneath -->
   <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="hero-tiles" aria-hidden="true">
+      <div class="tile tile-a" data-depth="0.6">
+        <span class="tile-label">GET /api/orders</span>
+        <span class="tile-status ok">200 · 12ms</span>
+      </div>
+      <div class="tile tile-b" data-depth="1.1">
+        <span class="dot dot-live"></span> orders-7f9c · Running
+      </div>
+      <div class="tile tile-c tile-code" data-depth="0.8">
+        <span class="c-key">@Transactional</span><br>
+        <span class="c-type">Order</span> place(<span class="c-type">Cart</span> cart)
+      </div>
+      <div class="tile tile-d" data-depth="1.4">
+        <span class="tile-kicker">helm upgrade</span>
+        <span>revision 42 deployed</span>
+      </div>
+      <div class="tile tile-e" data-depth="0.9">
+        <span class="tile-kicker">topic</span>
+        <span>payments.events · 3 partitions</span>
+      </div>
+      <div class="tile tile-f" data-depth="1.2">
+        <span class="tile-kicker">p99 latency</span>
+        <svg class="spark" viewBox="0 0 80 22"><polyline points="0,16 10,14 20,15 30,9 40,11 50,6 60,8 70,4 80,5"/></svg>
+      </div>
+      <div class="tile tile-g" data-depth="0.7">
+        <span class="tile-kicker">SELECT</span>
+        <span>idx_orders_customer · 0.4ms</span>
+      </div>
+    </div>
+
     <div class="container hero-inner">
       <span class="eyebrow">Backend &amp; Cloud Engineer</span>
-      <h1>Backend and cloud engineering that scales</h1>
+      <h1 class="hero-title">
+        <span class="line">Backend and cloud</span>
+        <span class="line">engineering <span class="hero-chip" aria-hidden="true"><span></span></span> <span class="muted">that scales</span></span>
+      </h1>
       <p class="hero-sub">
         Java and Spring Boot services, Kubernetes infrastructure, and the architecture
         decisions behind them. I'm a software developer building data-intensive systems.
       </p>
       <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Start a conversation</a>
+        <a href="#contact" class="btn btn-primary">Start a conversation <span aria-hidden="true">&rarr;</span></a>
         <a href="#services" class="btn btn-ghost">What I do</a>
       </div>
     </div>
+
+    <div class="container">
+      <ul class="hero-stats">
+        <li><strong>AWS</strong><span>Certified Developer</span></li>
+        <li><strong>Java</strong><span>&amp; Spring Boot</span></li>
+        <li><strong>K8s</strong><span>EKS &amp; Helm</span></li>
+        <li><strong id="stat-articles">&mdash;</strong><span>Articles published</span></li>
+      </ul>
+    </div>
   </section>
 
-  <section class="services" id="services">
-    <div class="container">
-      <h2>What I do</h2>
-      <div class="service-grid">
-        <div class="service-card">
-          <div class="service-icon">⚙️</div>
-          <h3>Backend &amp; API development</h3>
-          <p>
-            Java and Spring Boot services built to stay maintainable — REST and reactive
-            APIs, clear domain boundaries, and test coverage that lets you change things
-            later without breaking them.
-          </p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">☁️</div>
-          <h3>Cloud &amp; Kubernetes</h3>
-          <p>
-            Containerised deployments on Kubernetes and EKS, Helm charts, and CI/CD
-            pipelines — from a first working deployment through to infrastructure that
-            scales without surprises.
-          </p>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">📐</div>
-          <h3>Architecture &amp; consulting</h3>
-          <p>
-            System design reviews, modernising legacy services, dependency and security
-            remediation, and a second opinion on the decisions that are expensive to
-            reverse later.
-          </p>
-        </div>
+  <!-- Stack strip -->
+  <section class="stack-strip" aria-label="Technologies I work with">
+    <p class="strip-label">The stack I build with</p>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Java</span><span>Spring Boot</span><span>Kubernetes</span><span>Amazon EKS</span>
+        <span>Docker</span><span>Helm</span><span>PostgreSQL</span><span>Kafka</span>
+        <span>REST &amp; Reactive APIs</span><span>CI/CD</span>
+      </div>
+      <div class="marquee-track" aria-hidden="true">
+        <span>Java</span><span>Spring Boot</span><span>Kubernetes</span><span>Amazon EKS</span>
+        <span>Docker</span><span>Helm</span><span>PostgreSQL</span><span>Kafka</span>
+        <span>REST &amp; Reactive APIs</span><span>CI/CD</span>
       </div>
     </div>
   </section>
 
+  <!-- Statement: words brighten as the paragraph scrolls past -->
+  <section class="statement">
+    <div class="container">
+      <p class="reveal-text" data-reveal>
+        I build systems that are boring in the best sense: predictable, observable,
+        and straightforward for whoever picks them up next. Integration layers, federated
+        queries, and infrastructure that has to stay up.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services bento -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What I do</span>
+        <h2>Services, end to end</h2>
+        <p class="section-sub">From the first endpoint to the cluster it runs on, and the decisions that are expensive to reverse later.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card bento-api">
+          <div class="card-text">
+            <h3>Backend &amp; API development</h3>
+            <p>Java and Spring Boot services built to stay maintainable: REST and reactive APIs, clear domain boundaries, and test coverage that lets you change things later without breaking them.</p>
+          </div>
+          <div class="viz viz-endpoints" aria-hidden="true">
+            <div class="viz-head"><span class="viz-dots"><i></i><i></i><i></i></span> api / v1</div>
+            <ul>
+              <li><b class="m get">GET</b> /orders/{id}<em>200</em></li>
+              <li><b class="m post">POST</b> /orders<em>201</em></li>
+              <li><b class="m put">PUT</b> /orders/{id}/status<em>204</em></li>
+              <li><b class="m get">GET</b> /actuator/health<em class="up">UP</em></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card bento-cloud">
+          <div class="card-text">
+            <h3>Cloud &amp; Kubernetes</h3>
+            <p>Containerised deployments on Kubernetes and EKS, Helm charts, and CI/CD pipelines, from a first working deployment to infrastructure that scales without surprises.</p>
+          </div>
+          <div class="viz viz-chips" aria-hidden="true">
+            <div class="chip-row r1"><span>Deployment</span><span>Service</span><span>Ingress</span><span>ConfigMap</span><span>HPA</span></div>
+            <div class="chip-row r2"><span>Helm chart</span><span class="chip-hero">kubectl rollout ✓</span><span>EKS</span><span>Secrets</span></div>
+            <div class="chip-row r3"><span>Pipeline</span><span>Docker image</span><span>Registry</span><span>Probes</span><span>Autoscaling</span></div>
+          </div>
+        </article>
+
+        <article class="card bento-arch">
+          <div class="viz viz-graph" aria-hidden="true">
+            <svg viewBox="0 0 220 120">
+              <path class="edge" d="M40 60 L110 28 M40 60 L110 92 M110 28 L180 60 M110 92 L180 60 M110 28 L110 92"/>
+              <circle class="node" cx="40" cy="60" r="9"/>
+              <circle class="node" cx="110" cy="28" r="9"/>
+              <circle class="node" cx="110" cy="92" r="9"/>
+              <circle class="node node-hot" cx="180" cy="60" r="11"/>
+            </svg>
+          </div>
+          <h3>Architecture &amp; consulting</h3>
+          <p>System design reviews, modernising legacy services, dependency and security remediation, and a second opinion before you commit.</p>
+        </article>
+
+        <article class="card bento-cert">
+          <div class="viz viz-badge" aria-hidden="true">
+            <div class="badge-rays"></div>
+            <div class="badge-core">AWS</div>
+          </div>
+          <h3>AWS Certified Developer</h3>
+          <p>Associate-level certification from Amazon Web Services, applied to services running in production.</p>
+        </article>
+
+        <article class="card bento-ai">
+          <div class="viz viz-typing" aria-hidden="true">
+            <p class="typing-line"><span class="prompt">&gt;</span> <span id="typing-text"></span><span class="caret"></span></p>
+            <div class="ai-tools"><span>GitHub Copilot</span><span>Claude Code</span><span>GitLab Duo</span></div>
+          </div>
+          <h3>AI-assisted development</h3>
+          <p>In-editor pair programming, agentic multi-file refactors, and merge-request review built into CI/CD pipelines.</p>
+        </article>
+      </div>
+
+      <div class="center-cta"><a href="#contact" class="btn btn-primary">Discuss a project</a></div>
+    </div>
+  </section>
+
+  <!-- About: glowing code + terminal stack on the left, copy on the right -->
+  <section class="about" id="about">
+    <div class="container about-inner">
+      <div class="about-visual" aria-hidden="true">
+        <div class="window window-code">
+          <div class="window-bar"><span class="viz-dots"><i></i><i></i><i></i></span><span>OrderController.java</span></div>
+<pre><span class="c-key">@RestController</span>
+<span class="c-key">@RequestMapping</span>(<span class="c-str">"/api/v1/orders"</span>)
+<span class="c-kw">class</span> <span class="c-type">OrderController</span> {
+
+  <span class="c-key">@GetMapping</span>(<span class="c-str">"/{id}"</span>)
+  <span class="c-type">Order</span> find(<span class="c-key">@PathVariable</span> <span class="c-type">UUID</span> id) {
+    <span class="c-kw">return</span> orders.find(id);
+  }
+}</pre>
+        </div>
+        <div class="window window-term">
+          <div class="window-bar"><span class="viz-dots"><i></i><i></i><i></i></span><span>terminal</span></div>
+<pre><span class="c-dim">$</span> kubectl rollout status deploy/orders
+deployment <span class="c-str">"orders"</span> successfully rolled out
+<span class="c-dim">$</span> kubectl get pods
+orders-7f9c-x2kq   <span class="c-ok">1/1  Running</span>
+orders-7f9c-p8sn   <span class="c-ok">1/1  Running</span></pre>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <span class="eyebrow">About</span>
+        <h2>Engineering for the <span class="muted">next person</span> who opens the code</h2>
+        <p>
+          I'm a software developer focused on Java and Spring Boot, and on cloud-native
+          systems. I build data-intensive services: integration layers, federated
+          queries, and infrastructure that has to stay up.
+        </p>
+        <p>
+          I care about systems that are predictable, observable, and straightforward
+          to hand over. If that's the kind of problem you have, I'd like to hear about it.
+        </p>
+        <a href="#contact" class="btn btn-primary">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles: the item nearest the middle of the screen lights up -->
+  <section class="principles" id="principles">
+    <div class="container principles-inner">
+      <div class="principles-intro">
+        <span class="eyebrow">How I work</span>
+        <h2>What to expect <span class="muted">when we work together</span></h2>
+        <div class="ring" aria-hidden="true"><span id="principle-index">01</span></div>
+      </div>
+      <ol class="principle-list">
+        <li class="principle">
+          <h3>Predictable by design</h3>
+          <p>Services that do what they say, fail in ways you can reason about, and recover without a 2 a.m. call.</p>
+        </li>
+        <li class="principle">
+          <h3>Clear domain boundaries</h3>
+          <p>APIs and modules shaped around the business problem, so features land in one place instead of five.</p>
+        </li>
+        <li class="principle">
+          <h3>Observable from day one</h3>
+          <p>Health checks, metrics and structured logs are part of the first deployment, not an afterthought.</p>
+        </li>
+        <li class="principle">
+          <h3>Tests that enable change</h3>
+          <p>Coverage aimed at the behaviour that matters, so the code can keep moving without breaking clients.</p>
+        </li>
+        <li class="principle">
+          <h3>Built to hand over</h3>
+          <p>Readable code, documented decisions and runbooks, so whoever picks it up next isn't starting from zero.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Ribbons -->
+  <section class="ribbons" aria-label="Design, build, deploy, scale">
+    <svg viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <path id="ribbon-1" d="M-200 300 C 200 120, 520 420, 900 230 S 1500 80, 1700 200"/>
+        <path id="ribbon-2" d="M-200 170 C 180 330, 600 60, 960 220 S 1480 360, 1700 150"/>
+      </defs>
+      <use href="#ribbon-2" class="ribbon-band band-b"/>
+      <text class="ribbon-text text-b"><textPath href="#ribbon-2" startOffset="0">
+        <animate attributeName="startOffset" from="0" to="-1200" dur="26s" repeatCount="indefinite"/>
+        design · build · deploy · scale · design · build · deploy · scale · design · build · deploy · scale · design · build · deploy · scale ·
+      </textPath></text>
+      <use href="#ribbon-1" class="ribbon-band band-a"/>
+      <text class="ribbon-text text-a"><textPath href="#ribbon-1" startOffset="-1200">
+        <animate attributeName="startOffset" from="-1200" to="0" dur="30s" repeatCount="indefinite"/>
+        ship it boring · ship it observable · ship it boring · ship it observable · ship it boring · ship it observable · ship it boring ·
+      </textPath></text>
+    </svg>
+  </section>
+
+  <!-- Topics index: big editorial list -->
+  <section class="topics" id="topics">
+    <div class="container">
+      <div class="section-head section-head-left">
+        <span class="eyebrow">Explore</span>
+        <h2>Topics I write about</h2>
+      </div>
+      <ul class="topic-index">
+        <li><a href="/enterprise-ai"><span class="t-num">01</span><span class="t-name">Enterprise AI</span><span class="t-desc">LLMs in real systems</span><span class="t-arrow">&rarr;</span></a></li>
+        <li><a href="/aws"><span class="t-num">02</span><span class="t-name">AWS</span><span class="t-desc">Cloud services &amp; EKS</span><span class="t-arrow">&rarr;</span></a></li>
+        <li><a href="/java"><span class="t-num">03</span><span class="t-name">Java</span><span class="t-desc">Spring Boot &amp; the JVM</span><span class="t-arrow">&rarr;</span></a></li>
+        <li><a href="/kubernetes"><span class="t-num">04</span><span class="t-name">Kubernetes</span><span class="t-desc">Deployments &amp; Helm</span><span class="t-arrow">&rarr;</span></a></li>
+        <li><a href="/docker"><span class="t-num">05</span><span class="t-name">Docker</span><span class="t-desc">Images &amp; containers</span><span class="t-arrow">&rarr;</span></a></li>
+        <li><a href="/databases"><span class="t-num">06</span><span class="t-name">Databases</span><span class="t-desc">Schemas &amp; queries</span><span class="t-arrow">&rarr;</span></a></li>
+        <li><a href="/messaging"><span class="t-num">07</span><span class="t-name">Messaging</span><span class="t-desc">Events &amp; queues</span><span class="t-arrow">&rarr;</span></a></li>
+        <li><a href="/package-management"><span class="t-num">08</span><span class="t-name">Package Management</span><span class="t-desc">Dependencies &amp; builds</span><span class="t-arrow">&rarr;</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Blog -->
   <section class="blog-preview" id="blog">
     <div class="container">
       <div class="section-heading-row">
-        <h2>Tech blog</h2>
+        <div>
+          <span class="eyebrow">Tech blog</span>
+          <h2>Latest articles</h2>
+        </div>
         <a href="/blog.html" class="link-arrow">View all articles &rarr;</a>
       </div>
       <div class="blog-grid" id="home-blog-grid" data-limit="3">
@@ -96,103 +331,51 @@
     </div>
   </section>
 
-  <section class="about" id="about">
-    <div class="container about-inner">
-      <h2>About</h2>
-      <p>
-        I'm a software developer focused on Java and Spring Boot, and on cloud-native
-        systems. I build data-intensive services — integration layers, federated
-        queries, and infrastructure that has to stay up.
-      </p>
-      <p>
-        I care about systems that are boring in the best sense: predictable, observable,
-        and straightforward for whoever picks them up next. If that's the kind of problem
-        you have, I'd like to hear about it.
-      </p>
-    </div>
-  </section>
-
-  <section class="certifications" id="certifications">
-    <div class="container">
-      <h2>Certifications &amp; tooling</h2>
-      <p class="section-sub">
-        Credentials I hold, and the AI-assisted development tools that are part of my
-        day-to-day workflow.
-      </p>
-
-      <div class="cert-badge-row">
-        <div class="cert-badge">
-          <div class="cert-badge-icon" aria-hidden="true">
-            <span>AWS</span>
-          </div>
-          <div class="cert-badge-info">
-            <h3>AWS Certified Developer &ndash; Associate</h3>
-            <p>Amazon Web Services</p>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="tool-heading">AI-assisted development</h3>
-      <div class="tool-grid">
-        <div class="tool-card">
-          <div class="tool-icon">🧩</div>
-          <h4>GitHub Copilot</h4>
-          <p>
-            In-editor pair programming for day-to-day coding — autocompletion,
-            boilerplate, and test scaffolding across projects.
-          </p>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">🤖</div>
-          <h4>Claude Code</h4>
-          <p>
-            Agentic CLI workflow for larger, repo-wide work — multi-file refactors,
-            debugging, and shipping features end to end.
-          </p>
-        </div>
-        <div class="tool-card">
-          <div class="tool-icon">🦊</div>
-          <h4>GitLab Duo</h4>
-          <p>
-            Code suggestions and merge request review assistance integrated directly
-            into GitLab CI/CD pipelines.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <!-- Contact -->
   <section class="contact" id="contact">
-    <div class="container contact-inner">
-      <h2>Get in touch</h2>
-      <p class="contact-sub">
-        Tell me a bit about the project or the problem — I read every message and reply
-        within a couple of days.
-      </p>
-
-      <form id="contact-form" class="contact-form" novalidate>
-        <div class="form-row">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" required maxlength="100">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <span class="eyebrow">Contact</span>
+          <h2>Get in touch</h2>
+          <p class="contact-sub">
+            Tell me a bit about the project or the problem. I read every message and reply
+            within a couple of days.
+          </p>
         </div>
-        <div class="form-row">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required maxlength="150">
-        </div>
-        <div class="form-row">
-          <label for="message">What are you working on?</label>
-          <textarea id="message" name="message" rows="5" required maxlength="2000"></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" id="submit-btn">Send message</button>
-        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-      </form>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required maxlength="100" autocomplete="name">
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required maxlength="150" autocomplete="email">
+          </div>
+          <div class="form-row">
+            <label for="message">What are you working on?</label>
+            <textarea id="message" name="message" rows="5" required maxlength="2000"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submit-btn">Send message <span aria-hidden="true">&rarr;</span></button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; <span id="year"></span> Shariq Tech · Developed using Spring Boot.</p>
+    <div class="footer-top">
+      <p>&copy; <span id="year"></span> Shariq Tech · Developed using Spring Boot.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#principles">How I work</a>
+        <a href="/blog.html">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <p class="wordmark" aria-hidden="true">Shariq<span>{</span>Tech<span>}</span></p>
   </div>
 </footer>
 

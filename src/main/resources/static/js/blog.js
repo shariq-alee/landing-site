@@ -1,10 +1,10 @@
 const TAG_PALETTE = [
-  ['#3457d5', '#6c8bff'],
-  ['#0f9d58', '#34c777'],
-  ['#d97706', '#f6ad55'],
-  ['#c2410c', '#fb923c'],
-  ['#7c3aed', '#a78bfa'],
-  ['#be185d', '#f472b6'],
+  ['#1b2a8f', '#4f6bff'],
+  ['#2a1f7a', '#8a6bff'],
+  ['#0d3b66', '#3fa7ff'],
+  ['#14306b', '#a9b8ff'],
+  ['#3a1c71', '#c46bff'],
+  ['#0f3d4a', '#38d1c9'],
 ];
 
 function gradientFor(seed) {
