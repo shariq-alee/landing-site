@@ -1,0 +1,103 @@
+{
+  "name": "Two Sharks",
+  "fullName": "2 Sharks",
+  "tagline": "Two sharks. One brain. Don't miss a fish.",
+  "promo": "Steer two hungry sharks at once. Tap the left side to move the left shark, the right side to move the right one. Catch every fish, dodge the rocks and dive deeper into the ocean.",
+  "intro": "A one-tap arcade game that splits your attention in two.",
+  "description": [
+    "Each shark swims in its own half of the screen and has two lanes. Tap a side to switch that shark's lane. Fish, rocks, swimmers and bubbles fall towards both sharks at once, so you are always making two decisions at the same time.",
+    "Catch every regular fish: let one slip past and the dive is over. Hit a rock and it's over too, unless your shark is wearing a bubble shield. The longer you last, the deeper you go, from the Sunny Reef all the way down to the Glowing Deep."
+  ],
+  "availability": {
+    "platforms": "iPhone and iPad",
+    "requires": "iOS 17.0 or later",
+    "price": "Free",
+    "ageRating": "4+",
+    "category": "Arcade",
+    "appStoreUrl": null,
+    "status": "Coming soon to the App Store"
+  },
+  "features": [
+    { "icon": "🦈", "title": "Two sharks, one player", "body": "Tap the left half to move the left shark and the right half to move the right one. Simple to learn, surprisingly hard to master." },
+    { "icon": "🌊", "title": "Five ocean zones", "body": "Score higher in a single dive to swim from the Sunny Reef through the Kelp Forest, Open Ocean and Twilight Zone to the Glowing Deep." },
+    { "icon": "✋", "title": "High-five the swimmers", "body": "Swimmers drift by now and then. Catch one for a high-five worth 5 points and 5 pearls." },
+    { "icon": "🫧", "title": "Bubble shields", "body": "Grab a bubble and your shark can bounce off one rock without ending the dive." },
+    { "icon": "👑", "title": "Ten sharks to unlock", "body": "Spend pearls on new sharks with spots, stripes, glowing stars, sunglasses, headphones and crowns." },
+    { "icon": "🎁", "title": "Missions and daily gifts", "body": "Three missions at a time, a daily goal of 50 fish, and a gift for every day you come back, with a big one on day seven." },
+    { "icon": "✈", "title": "Plays offline", "body": "No account and no connection needed. Your pearls, sharks and best score are saved on your device." },
+    { "icon": "🔒", "title": "No ads, no tracking", "body": "No ads, no analytics and no in-app purchases. Nothing you do in the game leaves your phone." }
+  ],
+  "scoring": [
+    { "event": "Catch a fish", "points": "+1 point, +1 pearl" },
+    { "event": "Catch a golden fish", "points": "+3 points, +10 pearls" },
+    { "event": "High-five a swimmer", "points": "+5 points, +5 pearls" },
+    { "event": "Pick up a bubble shield", "points": "Blocks the next rock" },
+    { "event": "Every 10 catches in a row", "points": "Combo celebration" },
+    { "event": "Miss a fish or hit a rock", "points": "Dive over" },
+    { "event": "Revive after a dive ends", "points": "60 pearls, once per dive" }
+  ],
+  "screenshots": [],
+  "sharks": [
+    { "name": "Classic", "price": 0, "look": "Blue and coral" },
+    { "name": "Mint", "price": 150, "look": "Spots" },
+    { "name": "Sunny", "price": 300, "look": "Sunglasses" },
+    { "name": "Party", "price": 500, "look": "Stripes and a party hat" },
+    { "name": "Groovy", "price": 800, "look": "Headphones" },
+    { "name": "Garden", "price": 1100, "look": "Spots and a flower" },
+    { "name": "Night Glow", "price": 1500, "look": "Glowing stars" },
+    { "name": "Royal", "price": 2200, "look": "A crown" },
+    { "name": "Rainbow", "price": 3000, "look": "Rainbow with sunglasses" },
+    { "name": "Golden", "price": 5000, "look": "Glowing gold with a crown" }
+  ],
+  "biomes": [
+    { "name": "Sunny Reef", "score": 0 },
+    { "name": "Kelp Forest", "score": 25 },
+    { "name": "Open Ocean", "score": 60 },
+    { "name": "Twilight Zone", "score": 110 },
+    { "name": "Glowing Deep", "score": 170 }
+  ],
+  "dailyGifts": [35, 50, 65, 80, 95, 110, 250],
+  "languages": ["English", "Arabic", "Chinese (Simplified)", "French", "German", "Hindi", "Indonesian", "Japanese", "Korean", "Portuguese (Brazil)", "Spanish"],
+  "support": {
+    "intro": "2 Sharks is made by one person. If something is broken or confusing, tell me and I will read it myself.",
+    "contactUrl": "/#contact",
+    "contactLabel": "Send a message",
+    "faq": [
+      { "question": "How do I play?", "answer": "Tap the left half of the screen to switch the left shark's lane, and the right half to switch the right shark's lane. Catch every fish that comes down, and keep both sharks away from rocks." },
+      { "question": "Why did my dive end?", "answer": "A dive ends when a regular fish gets past a shark, or when a shark hits a rock without a bubble shield. Missing a golden fish, a swimmer or a bubble doesn't end the dive, but it does reset your combo." },
+      { "question": "What are pearls for?", "answer": "Pearls unlock new sharks in the wardrobe, and 60 pearls buy a revive once per dive. You earn them from fish, golden fish, high-fives, missions, the daily goal and daily gifts." },
+      { "question": "How do daily gifts work?", "answer": "Open the game each day to collect a gift. It grows each day you come back in a row, from 35 pearls on day one to 250 pearls on day seven, then the cycle starts again. Missing a day resets the streak." },
+      { "question": "What are missions?", "answer": "You always have three missions, such as catching a number of fish in one dive or reaching a deeper zone. Finish one to earn pearls, and a new, slightly harder one takes its place." },
+      { "question": "Does 2 Sharks need an internet connection?", "answer": "No. The game is fully offline. Nothing is uploaded and no account is needed." },
+      { "question": "Are there ads or in-app purchases?", "answer": "No. There are no ads, no in-app purchases and no paid upgrades. Everything is unlocked by playing." },
+      { "question": "Can I turn off sound, music or vibration?", "answer": "Yes. Sound effects, music and haptics each have their own switch in the game's settings." },
+      { "question": "Which languages does it support?", "answer": "English, Arabic, Chinese (Simplified), French, German, Hindi, Indonesian, Japanese, Korean, Portuguese (Brazil) and Spanish. The game follows your device's language." },
+      { "question": "I lost my progress after reinstalling.", "answer": "Progress is stored only on your device and is removed when the app is deleted. Because there is no account, there is no copy to restore from." }
+    ]
+  },
+  "privacy": {
+    "lastUpdated": "December 13, 2026",
+    "summary": "2 Sharks collects nothing. No accounts, no analytics, no advertising and no tracking of any kind.",
+    "sections": [
+      { "heading": "What the app collects", "body": [
+        "Nothing. 2 Sharks does not collect, send to a server, share or sell any personal information.",
+        "There are no accounts, logins or sign-ups.",
+        "There is no analytics, advertising or tracking software in the app, and the app makes no network requests.",
+        "The app does not access your contacts, photos, location, microphone or camera."
+      ]},
+      { "heading": "What stays on your device", "body": [
+        "Your pearls, best score, unlocked sharks, missions, daily streak and settings (sound, music and haptics) are saved locally on your device so you can carry on where you left off.",
+        "This information never leaves your device. Deleting the app deletes it."
+      ]},
+      { "heading": "Children", "body": [
+        "The game is suitable for all ages and collects no data from anyone, including children."
+      ]},
+      { "heading": "Changes", "body": [
+        "If a future version adds features that handle data (for example leaderboards or cloud saves), this policy will be updated before that version is released, and the date above will change."
+      ]},
+      { "heading": "Contact", "body": [
+        "Questions about this policy? Send a message through the contact form on this site and it will reach me directly."
+      ]}
+    ]
+  }
+}

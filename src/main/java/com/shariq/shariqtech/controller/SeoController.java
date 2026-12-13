@@ -100,6 +100,9 @@ public class SeoController {
             url(xml, postUrl(post), post.publishedAt().toString());
         }
         url(xml, SITE + "/glimmora.html", null);
+        url(xml, SITE + "/two-sharks", null);
+        url(xml, SITE + "/two-sharks/support", null);
+        url(xml, SITE + "/two-sharks/privacy", null);
         url(xml, SITE + "/privacy.html", null);
         xml.append("</urlset>\n");
         return ResponseEntity.ok().contentType(XML).body(xml.toString());

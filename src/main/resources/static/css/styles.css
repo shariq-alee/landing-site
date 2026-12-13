@@ -2430,3 +2430,116 @@ section[id] { scroll-margin-top: 80px; }
   from { scale: 0.85; opacity: 0.4; }
   to { scale: 1; opacity: 1; }
 }
+
+/* ===================================================================
+   2 Sharks product, support and privacy pages. Reuses the Glimmora
+   page layout (.glimmora-page) with an ocean palette on top.
+   =================================================================== */
+.sharks-page {
+  --g-ink: #f2fbff;
+  --g-muted: #a9cfe0;
+  --g-line: rgba(255, 255, 255, 0.14);
+  --g-panel: rgba(255, 255, 255, 0.07);
+  --g-accent: #ffc23a;
+  --g-accent-2: #ff8f6b;
+  background: #062a4a;
+  background-image:
+    linear-gradient(180deg, #1f9cc4 0%, #0f5f92 32%, #0a3a68 62%, #04142e 100%);
+  background-attachment: fixed;
+}
+
+.sharks-icon {
+  display: block;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 26px;
+  border-radius: 36px;
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.sharks-ocean, .sharks-wardrobe { padding: 0 0 72px; text-align: center; }
+.sharks-ocean h2, .sharks-wardrobe h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 0 0 12px; }
+.sharks-gifts-title { margin-top: 56px !important; }
+
+.sharks-zones {
+  list-style: none;
+  margin: 28px auto 0;
+  padding: 0;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.sharks-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--g-line);
+}
+.sharks-zone-0 { background: linear-gradient(180deg, #38c7e0, #0d5c9e); }
+.sharks-zone-1 { background: linear-gradient(180deg, #38b89e, #0a4d5c); }
+.sharks-zone-2 { background: linear-gradient(180deg, #2985e0, #082a70); }
+.sharks-zone-3 { background: linear-gradient(180deg, #524db8, #140f47); }
+.sharks-zone-4 { background: linear-gradient(180deg, #142457, #02041a); box-shadow: inset 0 0 30px rgba(102, 255, 242, 0.25); }
+.sharks-zone-name { font-weight: 600; color: #fff; }
+.sharks-zone-score { font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); }
+
+.sharks-gifts {
+  list-style: none;
+  margin: 24px auto 0;
+  padding: 0;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+.sharks-gifts li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 6px;
+  border-radius: 14px;
+  background: var(--g-panel);
+  border: 1px solid var(--g-line);
+}
+.sharks-gifts span { font-size: 0.78rem; color: var(--g-muted); }
+.sharks-gifts b { font-size: 1.15rem; color: var(--g-ink); }
+.sharks-gifts .sharks-gift-big { background: rgba(255, 194, 58, 0.18); border-color: rgba(255, 194, 58, 0.6); }
+.sharks-gifts .sharks-gift-big b { color: var(--g-accent); }
+
+.sharks-skins {
+  list-style: none;
+  margin: 28px auto 0;
+  padding: 0;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.sharks-skin {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 12px;
+  border-radius: 16px;
+  background: var(--g-panel);
+  border: 1px solid var(--g-line);
+}
+.sharks-skin-name { font-weight: 600; color: var(--g-ink); }
+.sharks-skin-look { font-size: 0.82rem; color: var(--g-muted); }
+.sharks-skin-price { margin-top: 6px; font-size: 0.85rem; font-weight: 600; color: var(--g-accent); }
+.sharks-langs { margin: 28px auto 0; max-width: 640px; color: var(--g-muted); font-size: 0.9rem; }
+
+@media (max-width: 760px) {
+  .sharks-zones { grid-template-columns: 1fr; }
+  .sharks-gifts { grid-template-columns: repeat(4, 1fr); }
+  .sharks-skins { grid-template-columns: repeat(2, 1fr); }
+}
+.sharks-page .glimmora-title {
+  margin-top: 0;
+  background: linear-gradient(100deg, #ffffff, #ffe08a 55%, var(--g-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
