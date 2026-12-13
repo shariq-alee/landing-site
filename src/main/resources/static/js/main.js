@@ -279,8 +279,8 @@ if (typingEl) {
 
 /* ---------- Scroll reveal: fade sections and cards up as they arrive ---------- */
 const REVEAL_SELECTORS = [
-  '.strip-label', '.section-head', '.section-heading-row', '.card', '.center-cta',
-  '.apple-pay-intro > *', '.checkout-mock', '.apple-pay-note',
+  '.strip-label', '.sec-head', '.sub-head', '.card', '.center-cta',
+  '.news-aside', '.news-body', '.news-visual',
   '.about-visual', '.about-copy', '.principles-intro', '.faq-intro', '.faq-item',
   '.topic-index li', '.blog-card', '.contact-copy', '.contact-form', '.ribbons svg',
 ];
