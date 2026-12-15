@@ -52,7 +52,7 @@
 
   <article class="article-page policy-page">
     <div class="container container-narrow article-body">
-      <p class="article-meta-sub">Last updated: 13 December 2026</p>
+      <p class="article-meta-sub">Last updated: 15 December 2026</p>
 
       <h2>Who I am</h2>
       <p>This website, shariq.tech, belongs to Shariq Tech, the independent practice of Shariq, a backend and cloud engineer. When this policy says "I" or "me", it means Shariq Tech.</p>
@@ -67,6 +67,18 @@
       </ul>
       <p>I don't ask for payment details, ID documents or anything sensitive, so please don't include them in your message or attachment.</p>
 
+      <h2>Site analytics</h2>
+      <p>To understand how the site is used, it records visits with its own simple analytics, not Google Analytics or any other third-party service. For each page you view, it notes:</p>
+      <ul>
+        <li>the page, the links and buttons you click, how long the page was open and how far you scrolled</li>
+        <li>the site or campaign that sent you here (the referring page and any <code>utm_</code> tags in the link)</li>
+        <li>your browser, operating system, device type, screen size, language and time zone</li>
+        <li>your approximate location (country, and sometimes region and city), worked out from your IP address by Cloudflare</li>
+        <li>a random ID kept in your browser's local storage, so repeat visits can be counted without knowing who you are</li>
+      </ul>
+      <p>Your full IP address is never stored. It is replaced by a one-way scrambled code and a shortened version that only identifies your network area. The analytics can't tell me your name or email, and I don't combine them with contact-form details.</p>
+      <p>If your browser sends a <strong>Global Privacy Control</strong> or <strong>Do Not Track</strong> signal, nothing is recorded. You can also clear the random ID at any time by clearing this site's data in your browser.</p>
+
       <h2>Why I collect it</h2>
       <p>I use these details to reply to your inquiry, to understand your business before a discovery call, and to follow up on any work we agree to do together. I rely on your consent, which you give by ticking the box on the form, and on the steps needed before entering a contract with you.</p>
       <p>I won't add you to a mailing list or send you marketing messages.</p>
@@ -79,9 +91,10 @@
 
       <h2>How long I keep it</h2>
       <p>I keep your inquiry for as long as it's useful for our conversation and any work that follows. If we don't end up working together, you can ask me to delete it at any time.</p>
+      <p>Analytics records are deleted automatically after 13 months.</p>
 
       <h2>Cookies and third-party content</h2>
-      <p>This site doesn't set advertising or tracking cookies. Fonts are loaded from Google Fonts, which means your browser connects to Google's servers and shares your IP address with them.</p>
+      <p>This site doesn't set cookies and has no advertising or third-party trackers. The analytics ID described above lives in your browser's local storage and is only ever sent to this site. Fonts are loaded from Google Fonts, which means your browser connects to Google's servers and shares your IP address with them.</p>
 
       <h2>Your rights</h2>
       <p>You can ask me to show you the details I hold about you, correct them, or delete them. Send a request through the <a href="/index.html#contact">contact form</a> using the same email address, and I'll handle it promptly.</p>
@@ -99,5 +112,6 @@
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/js/track.js" defer></script>
 </body>
 </html>
