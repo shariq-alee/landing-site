@@ -1,6 +1,7 @@
 package com.shariq.shariqtech.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.shariq.shariqtech.instagram.InstagramSyncService;
 import com.shariq.shariqtech.model.GamingPost;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
@@ -8,35 +9,43 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 /**
- * Loads the gaming grid once at startup. Editing data/gaming.json is enough
- * to add, remove or reorder tiles - no code change needed.
- *
- * <p>Tiles are served newest first. A tile without a postedAt still appears,
- * sorted after the dated ones, so a half-filled entry is never dropped
- * silently.
+ * Serves the gaming grid. Tiles come from the Instagram sync when it has
+ * pulled anything, and from data/gaming.json otherwise - so the page works
+ * before the sync is configured, and keeps working if a pull fails.
  */
 @Service
 public class GamingService {
 
-    private final GamingPost content;
+    private final GamingPost curated;
+    private final InstagramSyncService instagram;
 
-    public GamingService() throws IOException {
+    public GamingService(InstagramSyncService instagram) throws IOException {
+        this.instagram = instagram;
+
         GamingPost loaded = new ObjectMapper()
                 .readValue(new ClassPathResource("data/gaming.json").getInputStream(), GamingPost.class);
 
-        List<GamingPost.Tile> ordered = loaded.posts().stream()
+        List<GamingPost.Tile> ordered = loaded.posts() == null ? List.of() : loaded.posts().stream()
                 .sorted(Comparator.comparing(
                         GamingPost.Tile::postedAt,
                         Comparator.nullsLast(Comparator.reverseOrder())))
                 .toList();
 
-        this.content = new GamingPost(loaded.title(), loaded.intro(), loaded.instagramUrl(),
-                loaded.youtubeUrl(), ordered);
+        Map<String, String> links = loaded.videoLinks() == null ? Map.of() : loaded.videoLinks();
+        this.curated = new GamingPost(loaded.title(), loaded.intro(), loaded.instagramUrl(),
+                loaded.youtubeUrl(), ordered, links);
+
+        instagram.overrides(links);
     }
 
     public GamingPost content() {
-        return content;
+        List<GamingPost.Tile> synced = instagram.tiles();
+        List<GamingPost.Tile> tiles = synced.isEmpty() ? curated.posts() : synced;
+
+        return new GamingPost(curated.title(), curated.intro(), curated.instagramUrl(),
+                curated.youtubeUrl(), tiles, curated.videoLinks());
     }
 }
