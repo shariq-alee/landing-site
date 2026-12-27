@@ -2550,3 +2550,97 @@ section[id] { scroll-margin-top: 80px; }
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* ===================================================================
+   Gaming grid: an Instagram-style square grid where each tile opens
+   the YouTube video for that post. Scoped to .gaming-page.
+   =================================================================== */
+.gaming-header { padding: 56px 0 8px; text-align: center; }
+
+.gaming-header h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 14px; }
+
+.gaming-intro {
+  color: var(--g-muted);
+  font-size: 1.02rem;
+  max-width: 560px;
+  margin: 0 auto 20px;
+}
+
+.gaming-links { display: flex; gap: 20px; justify-content: center; }
+
+.gaming-links a {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--g-accent, #7cc9ff);
+  border-bottom: 1px solid transparent;
+}
+
+.gaming-links a:hover { border-bottom-color: currentColor; }
+
+.gaming-body { padding: 32px 0 90px; }
+
+/* min() lets a track shrink below its floor, so the grid never forces
+   the page wider than a narrow phone. */
+.gaming-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+
+.gaming-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--g-line, rgba(255, 255, 255, 0.12));
+  background: var(--g-panel, rgba(255, 255, 255, 0.06));
+}
+
+.gaming-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.gaming-tile:hover img { transform: scale(1.05); }
+
+.gaming-tile-play {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 0.85rem;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.gaming-tile-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 12px 10px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* A tile with no usable video link is not clickable, so it should not
+   look like it is. */
+.gaming-tile-plain { cursor: default; }
+.gaming-tile-plain .gaming-tile-play { display: none; }
+.gaming-tile-plain:hover img { transform: none; }
+
+.gaming-empty {
+  text-align: center;
+  color: var(--g-muted);
+  padding: 70px 20px;
+}

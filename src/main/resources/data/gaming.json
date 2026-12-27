@@ -1,0 +1,16 @@
+{
+  "title": "Gaming",
+  "intro": "Clips from the games I build and play. Tap any tile to watch it on YouTube.",
+  "instagramUrl": "",
+  "youtubeUrl": "",
+  "posts": [
+    {
+      "id": "example",
+      "caption": "Replace this entry with a real post. Copy the block, one per tile.",
+      "image": "/img/two-sharks/icon.webp",
+      "videoUrl": "https://www.youtube.com/",
+      "permalink": "",
+      "postedAt": "2026-12-27"
+    }
+  ]
+}
