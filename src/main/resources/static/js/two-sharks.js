@@ -8,6 +8,40 @@ function esc(str) {
   return div.innerHTML;
 }
 
+// The policy and FAQ text carries a little Markdown: **bold**, *italic* and
+// [label](https://example.com) links. Everything is escaped first, so only these
+// three shapes ever become HTML, and a link has to be http(s) to survive.
+function inline(str) {
+  return esc(str)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"'<>]+)\)/g,
+      (m, label, href) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+// Turns a section's lines into paragraphs, with runs of "- " lines collected
+// into a single list.
+function bodyHtml(lines) {
+  let html = '';
+  let bullets = [];
+  const flush = () => {
+    if (bullets.length) {
+      html += `<ul class="glimmora-policy-list">${bullets.join('')}</ul>`;
+      bullets = [];
+    }
+  };
+  for (const line of lines) {
+    if (line.startsWith('- ')) {
+      bullets.push(`<li>${inline(line.slice(2))}</li>`);
+    } else {
+      flush();
+      html += `<p>${inline(line)}</p>`;
+    }
+  }
+  flush();
+  return html;
+}
+
 async function getJson(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error('Request failed with ' + res.status);
@@ -131,7 +165,7 @@ function wardrobeHtml(g) {
     <section class="sharks-wardrobe">
       <div class="container">
         <h2>Ten sharks to unlock</h2>
-        <p class="glimmora-lede">Earn pearls by playing and spend them in the wardrobe. No purchases, ever.</p>
+        <p class="glimmora-lede">Earn pearls by playing and spend them in the wardrobe. Pearls can't be bought.</p>
         <ul class="sharks-skins">${cards}</ul>
         <p class="sharks-langs">Available in ${esc(g.languages.length)} languages: ${esc(g.languages.join(', '))}.</p>
       </div>
@@ -186,7 +220,7 @@ async function initSupportPage() {
   root.innerHTML = `<div class="glimmora-faq">` + s.faq.map(item => `
     <details class="glimmora-faq-item">
       <summary>${esc(item.question)}</summary>
-      <p>${esc(item.answer)}</p>
+      <p>${inline(item.answer)}</p>
     </details>`).join('') + `</div>`;
 }
 
@@ -210,7 +244,7 @@ async function initPrivacyPage() {
   root.innerHTML = p.sections.map(section => `
     <section class="glimmora-policy">
       <h2>${esc(section.heading)}</h2>
-      ${section.body.map(line => `<p>${esc(line)}</p>`).join('')}
+      ${bodyHtml(section.body)}
     </section>`).join('');
 }
 

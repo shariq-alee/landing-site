@@ -85,6 +85,17 @@ public class SeoController {
         return ResponseEntity.ok().contentType(TEXT).body(body);
     }
 
+    /**
+     * Google AdMob reads this from the site listed on the app's App Store page to
+     * confirm the apps that may sell ads for this publisher, so it has to be served
+     * from the site root as plain text.
+     */
+    @GetMapping("/app-ads.txt")
+    public ResponseEntity<String> appAds() {
+        String body = "google.com, pub-4875319615611959, DIRECT, f08c47fec0942fa0\n";
+        return ResponseEntity.ok().contentType(TEXT).body(body);
+    }
+
     @GetMapping("/sitemap.xml")
     public ResponseEntity<String> sitemap() {
         StringBuilder xml = new StringBuilder("""

@@ -9,7 +9,7 @@
     "Catch every regular fish: let one slip past and the dive is over. Hit a rock and it's over too, unless your shark is wearing a bubble shield. The longer you last, the deeper you go, from the Sunny Reef all the way down to the Glowing Deep."
   ],
   "availability": {
-    "platforms": "iPhone and iPad",
+    "platforms": "iPhone",
     "requires": "iOS 17.0 or later",
     "price": "Free",
     "ageRating": "4+",
@@ -25,7 +25,7 @@
     { "icon": "👑", "title": "Ten sharks to unlock", "body": "Spend pearls on new sharks with spots, stripes, glowing stars, sunglasses, headphones and crowns." },
     { "icon": "🎁", "title": "Missions and daily gifts", "body": "Three missions at a time, a daily goal of 50 fish, and a gift for every day you come back, with a big one on day seven." },
     { "icon": "✈", "title": "Plays offline", "body": "No account and no connection needed. Your pearls, sharks and best score are saved on your device." },
-    { "icon": "🔒", "title": "No ads, no tracking", "body": "No ads, no analytics and no in-app purchases. Nothing you do in the game leaves your phone." }
+    { "icon": "🎈", "title": "Free and fair", "body": "Free to play, with ads only between dives, never during a dive. A one-time Remove Ads purchase turns them off. Pearls are earned by playing, never sold." }
   ],
   "scoring": [
     { "event": "Catch a fish", "points": "+1 point, +1 pearl" },
@@ -68,32 +68,50 @@
       { "question": "What are pearls for?", "answer": "Pearls unlock new sharks in the wardrobe, and 60 pearls buy a revive once per dive. You earn them from fish, golden fish, high-fives, missions, the daily goal and daily gifts." },
       { "question": "How do daily gifts work?", "answer": "Open the game each day to collect a gift. It grows each day you come back in a row, from 35 pearls on day one to 250 pearls on day seven, then the cycle starts again. Missing a day resets the streak." },
       { "question": "What are missions?", "answer": "You always have three missions, such as catching a number of fish in one dive or reaching a deeper zone. Finish one to earn pearls, and a new, slightly harder one takes its place." },
-      { "question": "Does 2 Sharks need an internet connection?", "answer": "No. The game is fully offline. Nothing is uploaded and no account is needed." },
-      { "question": "Are there ads or in-app purchases?", "answer": "No. There are no ads, no in-app purchases and no paid upgrades. Everything is unlocked by playing." },
+      { "question": "Does 2 Sharks need an internet connection?", "answer": "No. You can play fully offline and no account is needed. Ads and reward videos need a connection, so they simply won't appear while you're offline." },
+      { "question": "Are there ads or in-app purchases?", "answer": "Yes. 2 Sharks is free, with ads shown only between dives, never during play. A one-time **Remove Ads** purchase turns those ads off for good. Optional reward videos (\"Keep swimming\" and \"Double pearls\") stay available if you want them. Pearls can't be bought; you earn them by playing." },
+      { "question": "How do I remove ads?", "answer": "Tap the gear on the home screen, then *Remove Ads*. It's a one-time purchase that turns off ads between dives forever." },
+      { "question": "I bought Remove Ads, but I see ads again.", "answer": "Open Settings in the game and tap *Restore Purchases*. Make sure you're signed in with the same Apple Account you used to buy it." },
+      { "question": "How do I change my ad privacy choices?", "answer": "Turn off tracking in iOS Settings → Privacy & Security → Tracking. If you're in a region where consent is required, you can also use *Settings → Privacy settings* inside the game." },
       { "question": "Can I turn off sound, music or vibration?", "answer": "Yes. Sound effects, music and haptics each have their own switch in the game's settings." },
       { "question": "Which languages does it support?", "answer": "English, Arabic, Chinese (Simplified), French, German, Hindi, Indonesian, Japanese, Korean, Portuguese (Brazil) and Spanish. The game follows your device's language." },
       { "question": "I lost my progress after reinstalling.", "answer": "Progress is stored only on your device and is removed when the app is deleted. Because there is no account, there is no copy to restore from." }
     ]
   },
   "privacy": {
-    "lastUpdated": "December 13, 2026",
-    "summary": "2 Sharks collects nothing. No accounts, no analytics, no advertising and no tracking of any kind.",
+    "lastUpdated": "December 27, 2026",
+    "summary": "2 Sharks has no accounts and I never receive your personal information. The free version shows ads from Google AdMob, and you can decline tracking, change your consent choices or buy Remove Ads at any time.",
     "sections": [
-      { "heading": "What the app collects", "body": [
-        "Nothing. 2 Sharks does not collect, send to a server, share or sell any personal information.",
-        "There are no accounts, logins or sign-ups.",
-        "There is no analytics, advertising or tracking software in the app, and the app makes no network requests.",
-        "The app does not access your contacts, photos, location, microphone or camera."
+      { "heading": "The short version", "body": [
+        "- 2 Sharks has no accounts. I don't run any servers for the game and never receive your personal information.",
+        "- The free version shows ads from Google AdMob. Google may collect some device data to show and measure ads, as explained below.",
+        "- You stay in control: you can decline tracking, change your ad consent choices at any time, or buy Remove Ads to turn off ads between dives."
       ]},
-      { "heading": "What stays on your device", "body": [
-        "Your pearls, best score, unlocked sharks, missions, daily streak and settings (sound, music and haptics) are saved locally on your device so you can carry on where you left off.",
-        "This information never leaves your device. Deleting the app deletes it."
+      { "heading": "Game data stored on your device", "body": [
+        "To remember your progress, the game saves your best score, pearls, unlocked sharks, missions, daily-gift streak and settings (sound, music and vibration) only on your device. I never receive this data. Deleting the app deletes it, unless your own device backup includes it."
+      ]},
+      { "heading": "Advertising (Google AdMob)", "body": [
+        "The free version of 2 Sharks shows ads provided by Google AdMob. To show and measure ads, Google's software in the app may collect and process:",
+        "- the device's advertising identifier (IDFA), only if you allow tracking when iOS asks;",
+        "- approximate location, based on your IP address;",
+        "- information about the ads you see and interact with;",
+        "- app interaction, performance and crash/diagnostic data.",
+        "Google uses this data for advertising, measurement and analytics, and to prevent fraud, under its own policies: [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites) and the [Google Privacy Policy](https://policies.google.com/privacy).",
+        "Ads in 2 Sharks are restricted to Google's most family-friendly content rating (\"G\")."
+      ]},
+      { "heading": "Your choices", "body": [
+        "- **Tracking:** iOS asks whether 2 Sharks may track you. If you choose *Ask App Not to Track*, the advertising identifier is not shared and ads are not personalised with it. You can change this any time in iOS Settings → Privacy & Security → Tracking.",
+        "- **Consent (EEA, UK, Switzerland and other regions where required):** the app shows Google's consent message. You can review or change your choices at any time with *Settings → Privacy settings* inside the game.",
+        "- **Remove Ads:** a one-time purchase turns off ads between dives. Optional reward videos remain available if you choose to watch them."
+      ]},
+      { "heading": "In-app purchase", "body": [
+        "The \"Remove Ads\" purchase is processed entirely by Apple through the App Store. I never see your payment details. The app only checks with Apple whether you own the purchase, so that it works again after a reinstall (\"Restore Purchases\")."
       ]},
       { "heading": "Children", "body": [
-        "The game is suitable for all ages and collects no data from anyone, including children."
+        "2 Sharks is suitable for all ages, but it is not directed specifically at children. I don't knowingly collect personal information from children. Ads are limited to family-friendly content. Parents can turn off ad tracking in iOS Settings, or remove ads with the in-app purchase."
       ]},
       { "heading": "Changes", "body": [
-        "If a future version adds features that handle data (for example leaderboards or cloud saves), this policy will be updated before that version is released, and the date above will change."
+        "If this policy changes, I'll update this page and the date above."
       ]},
       { "heading": "Contact", "body": [
         "Questions about this policy? Send a message through the contact form on this site and it will reach me directly."
