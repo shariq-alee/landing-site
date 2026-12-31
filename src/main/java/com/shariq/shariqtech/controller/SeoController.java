@@ -34,8 +34,8 @@ public class SeoController {
     private static final String ABOUT = """
             # Shariq Tech
 
-            > Shariq Tech is the independent practice of Shariq, a software engineer \
-            and AWS Certified Developer – Associate. Shariq builds Java and Spring Boot backends and complex \
+            > Shariq Tech is the independent practice of Shariq, a software engineer, \
+            AWS Certified Developer – Associate and AWS Certified AI Practitioner. Shariq builds Java and Spring Boot backends and complex \
             enterprise systems, adds enterprise AI features, \
             designs and tunes databases, builds native iOS and Android apps, runs them on Kubernetes (including Amazon EKS) and AWS, reviews and modernizes \
             existing systems, and adds Apple Pay and Google Pay to websites, online stores and apps. \

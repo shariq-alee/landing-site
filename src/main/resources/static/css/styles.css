@@ -910,6 +910,61 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 10px 40px rgba(79, 107, 255, 0.5);
 }
 
+/* Two certification badges share the one set of rotating rays behind them. */
+.cert-badges {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: center;
+}
+
+/* The pair needs smaller cores than the single badge did, so both fit a phone. */
+.cert-badge .badge-core {
+  width: 62px;
+  height: 62px;
+  border-radius: 17px;
+  font-size: 0.82rem;
+}
+
+.cert-badge .badge-core-ai {
+  background: linear-gradient(160deg, rgba(124, 201, 255, 0.34), rgba(245, 138, 224, 0.12));
+  box-shadow: 0 10px 40px rgba(124, 201, 255, 0.42);
+}
+
+.cert-badge-name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.25;
+}
+
+.cert-badge-tier {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 400px) {
+  .cert-badges { gap: 14px 18px; }
+  .cert-badge .badge-core { width: 54px; height: 54px; border-radius: 15px; font-size: 0.74rem; }
+}
+
 /* Typing card */
 .viz-typing {
   height: 150px;
